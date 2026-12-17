@@ -1,0 +1,14 @@
+# Ignorar um arquivo na raiz
+nome-do-arquivo.ext
+AGENTS.md
+
+# Ignorar um arquivo dentro de uma pasta específica
+pasta/subpasta/nome-do-arquivo.ext
+
+# Ignorar uma pasta inteira
+minha-pasta/
+
+# Configuração local e credenciais não devem ir ao repositório.
+.env
+.env.*
+!.env.example
