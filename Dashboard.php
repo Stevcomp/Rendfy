@@ -90,7 +90,7 @@ foreach ($todosAtivos as $item) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rendify | Calculadora de Rendimento - Dashboard</title>
+    <title>Rendfy | Carteira de investimentos</title>
     <link rel="stylesheet" href="frontend/css/app.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
@@ -100,7 +100,7 @@ foreach ($todosAtivos as $item) {
     <header class="main-header">
         <div class="header-container">
             <div class="logo-area">
-                <h1>Rendify 💹</h1>
+                <h1>Rendfy 💹</h1>
                 <h2><?php echo $saudacao . ", " . htmlspecialchars($_SESSION['nome']); ?>! 👋</h2>
             </div>
             <a href="Perfil_cliente.php" class="btn-perfil">

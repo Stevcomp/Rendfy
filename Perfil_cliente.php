@@ -33,7 +33,7 @@ $senhaMascarada = '••••••••';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rendify | Meu Perfil</title>
+    <title>Rendfy | Meu perfil</title>
     <link rel="stylesheet" href="frontend/css/app.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
@@ -43,7 +43,7 @@ $senhaMascarada = '••••••••';
     <header class="main-header">
         <div class="header-container">
             <div class="logo-area">
-                <h1>Rendify 💹</h1>
+                <h1>Rendfy 💹</h1>
                 <h2>Meu Perfil</h2>
             </div>
             <a href="Dashboard.php" class="btn-voltar">
@@ -79,7 +79,7 @@ $senhaMascarada = '••••••••';
                 </form>
 
                 <h2><?php echo htmlspecialchars($dadosPerfil['nome']); ?></h2>
-                <p>Membro do Rendify</p>
+                <p>Membro do Rendfy</p>
             </div>
 
             <div class="perfil-info-grupo">

@@ -5,7 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rendify | Calculadora de Rendimento - Criar Login</title>
+    <title>Rendfy | Calculadora de Rendimento - Criar Login</title>
     <link rel="stylesheet" href="frontend/css/app.css">
     <link rel="icon" type="image/png" href="./Imagens/Icone.png">
 </head>

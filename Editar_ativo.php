@@ -40,7 +40,7 @@ $tipos_fundo = ['Papel', 'Tijolo', 'FOF', 'Agro', 'Híbrido', 'Desenvolvimento',
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rendify | Editar Ativo</title>
+    <title>Rendfy | Editar ativo</title>
     <link rel="stylesheet" href="frontend/css/app.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
@@ -49,7 +49,7 @@ $tipos_fundo = ['Papel', 'Tijolo', 'FOF', 'Agro', 'Híbrido', 'Desenvolvimento',
     <header class="main-header">
         <div class="header-container">
             <div class="logo-area">
-                <h1>Rendify 💹</h1>
+                <h1>Rendfy 💹</h1>
                 <p>Bem-vindo, <strong><?php echo htmlspecialchars($_SESSION['nome']); ?></strong></p>
             </div>
             <a href="backend/Logout_cliente.php" class="btn-logout">

@@ -29,7 +29,7 @@ if (!$dadosPerfil) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rendify | Alterar Dados</title>
+    <title>Rendfy | Alterar dados</title>
     <link rel="stylesheet" href="frontend/css/app.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
@@ -39,7 +39,7 @@ if (!$dadosPerfil) {
     <header class="main-header">
         <div class="header-container">
             <div class="logo-area">
-                <h1>Rendify 💹</h1>
+                <h1>Rendfy 💹</h1>
                 <h2>Alterar Dados</h2>
             </div>
             <a href="Perfil_cliente.php" class="btn-voltar">

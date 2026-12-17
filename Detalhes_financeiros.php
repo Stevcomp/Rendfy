@@ -40,7 +40,7 @@ $rentabilidadeMensal = ($totalInvestido > 0)
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rendify | Detalhes Financeiros</title>
+    <title>Rendfy | Detalhes financeiros</title>
     <link rel="stylesheet" href="frontend/css/app.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
@@ -50,7 +50,7 @@ $rentabilidadeMensal = ($totalInvestido > 0)
     <header class="main-header">
         <div class="header-container">
             <div class="logo-area">
-                <h1>Rendify 💹</h1>
+                <h1>Rendfy 💹</h1>
                 <h2>Detalhes Financeiros</h2>
             </div>
             <a href="Dashboard.php" class="btn-voltar">
