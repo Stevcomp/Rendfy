@@ -64,13 +64,13 @@ $rentabilidadeMensal = ($totalInvestido > 0)
 
         <div class="card-rentabilidade">
             <p class="rentabilidade-label">Dividend Yield mensal</p>
-            <p class="rentabilidade-valor <?php echo retornoInadequado($rentabilidadeMensal) ? 'negativo' : 'positivo'; ?>">
+            <p class="rentabilidade-valor <?php echo $rentabilidadeMensal < 1 ? 'negativo' : 'positivo'; ?>">
                 <?php echo number_format($rentabilidadeMensal, 2, ',', '.'); ?>%
             </p>
             <p class="rentabilidade-frase">
                 <?php if (empty($ativos)): ?>
                     Nenhum ativo cadastrado ainda.
-                <?php elseif (!retornoInadequado($rentabilidadeMensal)): ?>
+                <?php elseif ($rentabilidadeMensal >= 1): ?>
                     <i class="fas fa-check-circle" aria-hidden="true"></i> Neste mês, seus ativos renderam
                     <strong><?php echo number_format($rentabilidadeMensal, 2, ',', '.'); ?>%.</strong>
                 <?php else: ?>
@@ -159,8 +159,8 @@ $rentabilidadeMensal = ($totalInvestido > 0)
                                             <span class="participacao-barra" aria-hidden="true"><span style="width: <?php echo min(100, max(0, $participacao)); ?>%"></span></span>
                                         </div>
                                     </td>
-                                    <td class="<?php echo retornoInadequado($indicadores['rendimentoTotal']) ? 'valor-vermelho' : 'valor-verde'; ?>">R$ <?php echo number_format($indicadores['rendimentoTotal'], 2, ',', '.'); ?></td>
-                                    <td class="<?php echo retornoInadequado($indicadores['rendimentoPercentual']) ? 'valor-vermelho' : 'valor-verde'; ?>">
+                                    <td class="valor-verde">R$ <?php echo number_format($indicadores['rendimentoTotal'], 2, ',', '.'); ?></td>
+                                    <td class="<?php echo $indicadores['rendimentoPercentual'] < 1 ? 'valor-vermelho' : 'valor-verde'; ?>">
                                         <?php echo number_format($indicadores['rendimentoPercentual'], 2, ',', '.'); ?>%
                                     </td>
                                 </tr>
@@ -171,8 +171,8 @@ $rentabilidadeMensal = ($totalInvestido > 0)
                                 <td colspan="4">TOTAL</td>
                                 <td>R$ <?php echo number_format($totalInvestido, 2, ',', '.'); ?></td>
                                 <td>100,00%</td>
-                                <td class="<?php echo retornoInadequado($totalRendimento) ? 'valor-vermelho' : 'valor-verde'; ?>">R$ <?php echo number_format($totalRendimento, 2, ',', '.'); ?></td>
-                                <td class="<?php echo retornoInadequado($rentabilidadeMensal) ? 'valor-vermelho' : 'valor-verde'; ?>">
+                                <td class="valor-verde">R$ <?php echo number_format($totalRendimento, 2, ',', '.'); ?></td>
+                                <td class="<?php echo $rentabilidadeMensal < 1 ? 'valor-vermelho' : 'valor-verde'; ?>">
                                     <?php echo number_format($rentabilidadeMensal, 2, ',', '.'); ?>%
                                 </td>
                             </tr>
