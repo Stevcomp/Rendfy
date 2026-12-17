@@ -1411,3 +1411,62 @@ body.page-style7{
 }@media (max-width: 768px){body.page-style7 .blocos-resumo{ grid-template-columns: 1fr; }body.page-style7 .rentabilidade-valor{ font-size: 44px; }body.page-style7 .card-rentabilidade{ padding: 28px 20px; }
 }
 
+/* Elementos compartilhados entre as páginas */
+body[class*="page-style"] .main-header {
+    background: rgba(18, 26, 43, .96);
+    border-bottom: 1px solid var(--rf-border);
+    padding: 18px 0;
+}
+
+body[class*="page-style"] .main-header .header-container {
+    width: min(100% - 32px, 1280px);
+    margin: 0 auto;
+    padding: 0;
+}
+
+body[class*="page-style"] .main-header .logo-area h1 {
+    color: var(--rf-text);
+    font-size: clamp(22px, 2.5vw, 28px);
+    letter-spacing: -.04em;
+}
+
+body[class*="page-style"] .main-header .logo-area p,
+body[class*="page-style"] .main-header .logo-area h2 {
+    color: var(--rf-muted);
+}
+
+body.page-style3 .rodape-status {
+    background: rgba(18, 26, 43, .98);
+    border-top: 1px solid var(--rf-border);
+    color: var(--rf-text);
+}
+
+body.page-style3 .btn-filtro:not(.ativo):hover,
+body.page-style4 .btn-voltar-painel:hover,
+body.page-style4 .btn-upload-foto:hover,
+body.page-style5 .btn-cancelar:hover,
+body.page-style6 .btn-cancelar:hover,
+body.page-style4 .btn-voltar:hover,
+body.page-style5 .btn-voltar:hover,
+body.page-style7 .btn-voltar:hover {
+    background: rgba(139, 168, 255, .14);
+    border-color: rgba(139, 168, 255, .42);
+    color: var(--rf-text);
+}
+
+body.page-style3 .btn-perfil:hover,
+body.page-style3 .btn-submit:hover,
+body.page-style4 .btn-alterar-dados:hover,
+body.page-style5 .btn-salvar:hover {
+    background: #7898f5;
+}
+
+body.page-style3 .ativo-linha-container:hover .box-esquerdo-info,
+body.page-style3 .ativo-linha-container:hover .box-direito-rendimentos,
+body.page-style7 .tabela-ativos tbody tr:hover td {
+    background: rgba(139, 168, 255, .07);
+}
+
+body.page-style7 .bloco-card:hover {
+    border-color: rgba(139, 168, 255, .48);
+}
