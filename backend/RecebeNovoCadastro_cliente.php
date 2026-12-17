@@ -5,6 +5,7 @@ require_once __DIR__ . '/security/csrf.php';
 
 // Importa as operações do banco de dados (que agora também trazem a conexão embutida)
 require_once __DIR__ . '/database/crud.php';
+require_once __DIR__ . '/domain/validacoes.php';
 
 // Garante que o script só processe requisições enviadas pelo método POST
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -14,16 +15,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     // Captura e limpa os espaços em branco das entradas textuais do formulário
-    $nome = trim($_POST['nome_cliente'] ?? '');
-    $contato = trim($_POST['contato'] ?? '');
+    $nome = isset($_POST['nome_cliente']) && is_string($_POST['nome_cliente']) ? trim($_POST['nome_cliente']) : '';
+    $contato = isset($_POST['contato']) && is_string($_POST['contato']) ? trim($_POST['contato']) : '';
     // Aplica uma expressão regular para filtrar e manter estritamente números no CPF digitado
-    $cpf = preg_replace('/[^0-9]/', '', $_POST['cpf'] ?? '');
+    $cpf = isset($_POST['cpf']) && is_string($_POST['cpf']) ? preg_replace('/\D/', '', $_POST['cpf']) : '';
     // Captura o texto puro da senha fornecida para a criação da conta
-    $senha = $_POST['senha'] ?? '';
+    $senha = isset($_POST['senha']) && is_string($_POST['senha']) ? $_POST['senha'] : '';
 
     // Valida se algum dos parâmetros obrigatórios de cadastro foi enviado em branco
-    if (empty($nome) || empty($contato) || empty($cpf) || empty($senha)) {
-        header("Location: ../CriarCadastro_cliente.php?erro=campos_vazios");
+    if (
+        $nome === '' || comprimentoTexto($nome) > 100
+        || !filter_var($contato, FILTER_VALIDATE_EMAIL) || strlen($contato) > 100
+        || !cpfValido($cpf) || strlen($senha) < 8
+    ) {
+        header("Location: ../CriarCadastro_cliente.php?erro=dados_invalidos");
         exit;
     }
 

@@ -112,6 +112,9 @@ foreach ($todosAtivos as $item) {
     <main class="content-wrapper">
         <section class="cadastro-container">
             <h2><i class="fas fa-plus-circle"></i> Cadastrar Novo Ativo</h2>
+            <?php if (($_GET['erro'] ?? '') === 'ativo'): ?>
+                <p class="feedback-erro" role="alert">Confira os campos: informe os valores válidos e um investimento maior que zero.</p>
+            <?php endif; ?>
             <form action="backend/RecebeCadastro_ativo.php" method="POST" class="form-cadastro">
                 <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(tokenCsrf(), ENT_QUOTES, 'UTF-8'); ?>">
                 <div class="input-grupo">

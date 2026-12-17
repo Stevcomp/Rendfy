@@ -21,6 +21,7 @@ if (!validarTokenCsrf($_POST['csrf_token'] ?? null)) {
 
 // Importa as operações do banco de dados (que agora também trazem a conexão embutida)
 require_once __DIR__ . '/database/crud.php';
+require_once __DIR__ . '/domain/validacoes.php';
 
 // Captura e forma o ID do usuário conectado com segurança
 $usuario_id = intval($_SESSION['usuario_id']);
@@ -34,14 +35,23 @@ if (!$usuarioAtual) {
 }
 
 // Captura e limpa os espaços em branco das entradas textuais do formulário
-$nome = trim($_POST['nome'] ?? '');
-$contato = trim($_POST['contato'] ?? '');
+$nome = isset($_POST['nome']) && is_string($_POST['nome']) ? trim($_POST['nome']) : '';
+$contato = isset($_POST['contato']) && is_string($_POST['contato']) ? trim($_POST['contato']) : '';
 // Aplica uma expressão regular para filtrar e manter estritamente números no CPF digitado
-$cpf = preg_replace('/[^0-9]/', '', $_POST['cpf'] ?? '');
+$cpf = isset($_POST['cpf']) && is_string($_POST['cpf']) ? preg_replace('/\D/', '', $_POST['cpf']) : '';
 // Captura as entradas mascaradas de texto voltadas para a alteração de senhas
-$senha_atual = $_POST['senha_atual'] ?? '';
-$nova_senha = $_POST['nova_senha'] ?? '';
-$confirma = $_POST['confirma_senha'] ?? '';
+$senha_atual = isset($_POST['senha_atual']) && is_string($_POST['senha_atual']) ? $_POST['senha_atual'] : '';
+$nova_senha = isset($_POST['nova_senha']) && is_string($_POST['nova_senha']) ? $_POST['nova_senha'] : '';
+$confirma = isset($_POST['confirma_senha']) && is_string($_POST['confirma_senha']) ? $_POST['confirma_senha'] : '';
+
+if (
+    ($nome !== '' && comprimentoTexto($nome) > 100)
+    || ($contato !== '' && (!filter_var($contato, FILTER_VALIDATE_EMAIL) || strlen($contato) > 100))
+    || ($cpf !== '' && !cpfValido($cpf))
+) {
+    header('Location: ../Editar_cliente.php?erro=dados_invalidos');
+    exit;
+}
 
 // Bloco de controle para tratamento de exceções durante a atualização de dados
 try {
@@ -80,6 +90,11 @@ try {
         // Valida se a senha atual digitada corresponde ao hash cadastrado no banco de dados
         if (!password_verify($senha_atual, $usuarioAtual['senha'])) {
             header("Location: ../Editar_cliente.php?erro=senha_incorreta");
+            exit;
+        }
+
+        if (strlen($nova_senha) < 8) {
+            header("Location: ../Editar_cliente.php?erro=senha_curta");
             exit;
         }
 

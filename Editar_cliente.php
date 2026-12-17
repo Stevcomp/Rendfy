@@ -69,6 +69,8 @@ if (!$dadosPerfil) {
                         <i class="fas fa-exclamation-circle"></i> A nova senha e a confirmação não coincidem.
                     <?php elseif ($_GET['erro'] === 'senha_curta'): ?>
                         <i class="fas fa-exclamation-circle"></i> A nova senha deve ter no mínimo 8 caracteres.
+                    <?php elseif ($_GET['erro'] === 'dados_invalidos'): ?>
+                        <i class="fas fa-exclamation-circle"></i> Confira nome, e-mail e CPF informados.
                     <?php else: ?>
                         <i class="fas fa-exclamation-circle"></i> Ocorreu um erro. Tente novamente.
                     <?php endif; ?>

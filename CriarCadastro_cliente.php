@@ -33,6 +33,10 @@
         <div class="box">
             <h1>Crie sua Conta Para Acessar Nosso Sistema</h1>
 
+            <?php if (($_GET['erro'] ?? '') === 'dados_invalidos'): ?>
+                <p class="feedback-erro" role="alert">Informe um nome, e-mail e CPF válidos e uma senha com pelo menos 8 caracteres.</p>
+            <?php endif; ?>
+
             <form method="POST" action="backend/RecebeNovoCadastro_cliente.php" autocomplete="off">
                 <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(tokenCsrf(), ENT_QUOTES, 'UTF-8'); ?>">
                 <!-- Envia os dados do cadastro para o backend -->

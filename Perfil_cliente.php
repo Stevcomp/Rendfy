@@ -59,9 +59,10 @@ $senhaMascarada = '••••••••';
                 <div class="perfil-avatar">
                     <?php
                     // Avalia se o registro possui um nome de arquivo válido e se o arquivo físico existe no diretório
-                    if (!empty($dadosPerfil['foto_perfil']) && file_exists('uploads/' . $dadosPerfil['foto_perfil'])) {
-                        $fotoExibicao = 'uploads/' . $dadosPerfil['foto_perfil'];
-                        echo "<img src='{$fotoExibicao}' alt='Foto de Perfil'>";
+                    $nomeFoto = basename((string) ($dadosPerfil['foto_perfil'] ?? ''));
+                    if ($nomeFoto !== '' && file_exists(__DIR__ . '/uploads/' . $nomeFoto)) {
+                        $fotoExibicao = 'uploads/' . $nomeFoto;
+                        echo '<img src="' . htmlspecialchars($fotoExibicao, ENT_QUOTES, 'UTF-8') . '" alt="Foto de perfil">';
                     } else {
                         echo "<i class='fas fa-user'></i>";
                     }

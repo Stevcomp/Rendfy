@@ -1,6 +1,14 @@
 /* Rendify: estilos originais consolidados por tela. */
 
 /* Botões usados nos formulários de ações do perfil e da carteira. */
+.feedback-erro {
+    margin: 0 0 16px;
+    padding: 10px 14px;
+    border: 1px solid rgba(244, 67, 54, 0.35);
+    border-radius: 8px;
+    background: rgba(244, 67, 54, 0.12);
+    color: #ff8a80;
+}
 body.page-style4 .perfil-container form { margin-top: 12px; }
 body.page-style4 .perfil-container button.btn-sair,
 body.page-style4 .perfil-container button.btn-excluir-conta {

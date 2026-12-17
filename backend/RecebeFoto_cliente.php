@@ -22,23 +22,39 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['foto'])) {
     }
     // Aloca os metadados do arquivo enviado em uma variável local de controle
     $arquivo = $_FILES['foto'];
+    if (!is_array($arquivo)) {
+        header('Location: ../Perfil_cliente.php?erro=foto');
+        exit;
+    }
 
-    // Define uma lista branca contendo as extensões de imagem permitidas pelo sistema
-    $extensoesPermitidas = ['jpg', 'jpeg', 'png', 'webp'];
-    // Extrai e converte a extensão do arquivo enviado para letras minúsculas
-    $extensao = strtolower(pathinfo($arquivo['name'], PATHINFO_EXTENSION));
+    $tiposPermitidos = [
+        'image/jpeg' => 'jpg',
+        'image/png' => 'png',
+        'image/webp' => 'webp',
+    ];
+    $caminhoTemporario = $arquivo['tmp_name'] ?? null;
+    $mime = ($arquivo['error'] ?? null) === UPLOAD_ERR_OK
+        && is_string($caminhoTemporario)
+        && is_uploaded_file($caminhoTemporario)
+        ? (new finfo(FILEINFO_MIME_TYPE))->file($caminhoTemporario)
+        : '';
 
-    // Valida se a extensão é permitida e se o upload não registrou códigos de erro
-    if (in_array($extensao, $extensoesPermitidas) && $arquivo['error'] === 0) {
+    if (
+        isset($tiposPermitidos[$mime])
+        && is_numeric($arquivo['size'] ?? null)
+        && (int) $arquivo['size'] <= 3 * 1024 * 1024
+        && getimagesize($caminhoTemporario) !== false
+    ) {
+        $extensao = $tiposPermitidos[$mime];
 
         // Verifica a existência do diretório de uploads e cria-o caso necessário
         $pastaUploads = __DIR__ . '/../uploads';
         if (!is_dir($pastaUploads)) {
-            mkdir($pastaUploads, 0777, true);
+            mkdir($pastaUploads, 0755, true);
         }
 
         // Gera uma nomenclatura única e segura combinando o ID do usuário e um hash temporal
-        $novoNome = "foto_usuario_" . $usuario_id . "_" . uniqid() . "." . $extensao;
+        $novoNome = 'foto_usuario_' . $usuario_id . '_' . bin2hex(random_bytes(16)) . '.' . $extensao;
         // Estrutura o caminho físico final onde o arquivo de imagem será hospedado
         $destino = $pastaUploads . DIRECTORY_SEPARATOR . $novoNome;
 
@@ -48,8 +64,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['foto'])) {
             // == Seguro: prepared statements para buscar os dados de perfil do usuário logado ==
             $antigo = read($pdo, 'usuarios', "id = ?", [$usuario_id]);
             // Remove fisicamente do disco a foto de perfil anterior para evitar acúmulo de arquivos obsoletos
-            if ($antigo && !empty($antigo['foto_perfil']) && file_exists($pastaUploads . DIRECTORY_SEPARATOR . $antigo['foto_perfil'])) {
-                unlink($pastaUploads . DIRECTORY_SEPARATOR . $antigo['foto_perfil']);
+            $fotoAnterior = $antigo ? basename((string) $antigo['foto_perfil']) : '';
+            if ($fotoAnterior !== '' && file_exists($pastaUploads . DIRECTORY_SEPARATOR . $fotoAnterior)) {
+                unlink($pastaUploads . DIRECTORY_SEPARATOR . $fotoAnterior);
             }
 
             // == Seguro: Atualiza o registro do usuário com a nova foto usando prepared statement ==
