@@ -23,8 +23,8 @@ function calcularIndicadoresAtivo(array $ativo): array
     ];
 }
 
-function retornoEhNegativo(float $rendimentoPercentual): bool
+function retornoInadequado(float $rendimentoPercentual): bool
 {
-    return $rendimentoPercentual <= 0;
+    return $rendimentoPercentual <= 1;
 }
 

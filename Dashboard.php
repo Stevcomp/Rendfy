@@ -83,7 +83,7 @@ foreach ($todosAtivos as $item) {
         $totalAcoes += $indicadores['totalInvestido'];
     }
     
-    if (retornoEhNegativo($indicadores['rendimentoPercentual'])) {
+    if (retornoInadequado($indicadores['rendimentoPercentual'])) {
         $ativosInadequados++;
     }
 }
@@ -291,7 +291,7 @@ $dyCarteira = $totalGeralInvestido > 0
                                 <h4 class="produto-nome"><?php echo htmlspecialchars($ativo['nome']); ?></h4>
 
                                 <div class="produto-status">
-                                    <?php if (retornoEhNegativo($indicadores['rendimentoPercentual'])): ?>
+                                    <?php if (retornoInadequado($indicadores['rendimentoPercentual'])): ?>
                                         <span class="status-badge badge-critico">Inadequado</span>
                                     <?php else: ?>
                                         <span class="status-badge badge-adequado">Adequado</span>
@@ -322,7 +322,7 @@ $dyCarteira = $totalGeralInvestido > 0
 
                                 <div class="rendimento-item-box">
                                     <span class="rendimento-label">Rendimento Recebido</span>
-                                    <span class="valor-destaque <?php echo retornoEhNegativo($indicadores['rendimentoTotal']) ? 'valor-vermelho' : 'valor-verde'; ?>">R$
+                                    <span class="valor-destaque <?php echo retornoInadequado($indicadores['rendimentoTotal']) ? 'valor-vermelho' : 'valor-verde'; ?>">R$
                                         <?php echo number_format($indicadores['rendimentoTotal'], 2, ',', '.'); ?></span>
                                     <small class="valor-sub">R$
                                         <?php echo number_format($indicadores['rendimentoPorCota'], 2, ',', '.'); ?>/cota</small>
@@ -331,7 +331,7 @@ $dyCarteira = $totalGeralInvestido > 0
                                 <div class="rendimento-item-box">
                                     <span class="rendimento-label">Dividend Yield</span>
                                     <span
-                                        class="valor-destaque <?php echo retornoEhNegativo($indicadores['rendimentoPercentual']) ? 'valor-vermelho' : 'valor-verde'; ?>">
+                                        class="valor-destaque <?php echo retornoInadequado($indicadores['rendimentoPercentual']) ? 'valor-vermelho' : 'valor-verde'; ?>">
                                         <?php echo number_format($indicadores['rendimentoPercentual'], 2, ',', '.') . '%'; ?>
                                     </span>
                                     <small class="valor-sub">Rendimento Mensal</small>
