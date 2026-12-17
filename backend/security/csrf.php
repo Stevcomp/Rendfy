@@ -1,7 +1,7 @@
 <?php
 
 require_once __DIR__ . '/sessao.php';
-iniciarSessaoSegura();
+iniciarSessao();
 
 function tokenCsrf(): string
 {

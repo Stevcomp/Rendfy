@@ -1,7 +1,7 @@
 <?php
 // ── Inicia a sessão para acessar variáveis de sessão do usuário ──
 require_once __DIR__ . '/backend/security/sessao.php';
-iniciarSessaoSegura();
+iniciarSessao();
 require_once __DIR__ . '/backend/security/csrf.php';
 
 // ── Controle de acesso: redireciona para login se o usuário não estiver autenticado ──

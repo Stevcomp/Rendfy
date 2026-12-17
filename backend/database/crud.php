@@ -1,6 +1,5 @@
 <?php
 // Garante que a conexão com o banco seja importada junto com o CRUD
-require_once __DIR__ . '/../security/erros.php';
 require_once __DIR__ . '/conexao.php';
 
 const COLUNAS_TABELAS = [

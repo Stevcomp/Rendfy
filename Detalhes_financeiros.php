@@ -1,7 +1,7 @@
 <?php
 // Inicia ou retoma a sessão ativa do usuário no servidor
 require_once __DIR__ . '/backend/security/sessao.php';
-iniciarSessaoSegura();
+iniciarSessao();
 
 // Bloqueia o acesso se o usuário não estiver autenticado e redireciona para o login
 if (!isset($_SESSION['logado']) || $_SESSION['logado'] !== true) {

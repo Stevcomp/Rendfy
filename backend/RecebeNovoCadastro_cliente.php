@@ -1,7 +1,7 @@
 <?php
 // Inicia ou retoma a sessão ativa do usuário no servidor
 require_once __DIR__ . '/security/sessao.php';
-iniciarSessaoSegura();
+iniciarSessao();
 require_once __DIR__ . '/security/csrf.php';
 
 // Importa as operações do banco de dados (que agora também trazem a conexão embutida)
