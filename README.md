@@ -1,88 +1,57 @@
-# Rendfy
+Rendfy
+Gestão de carteira e acompanhamento de proventos mensais
 
-Aplicação web em PHP e MySQL para organizar uma carteira de investimentos e acompanhar o Dividend Yield mensal informado pelo usuário. O projeto foi estruturado para execução local com Apache e MySQL, incluindo XAMPP.
+O Rendfy é uma aplicação web para organizar ações e fundos imobiliários, comparar os rendimentos de cada ativo e acompanhar uma meta mensal de renda.
 
-## Funcionalidades atuais
+Ao cadastrar uma posição, o usuário informa a quantidade de ações ou cotas, o total pago e o provento por unidade. O painel reúne esses dados para mostrar quanto cada ativo representa na carteira e quanto falta para atingir a meta do mês.
+<img width="1353" height="768" alt="image" src="https://github.com/user-attachments/assets/ddaa701d-17ec-49c2-8995-902d6517229c" />
+— Visão geral do dashboard
 
-- Cadastro e autenticação de contas com senha armazenada por hash.
-- Cadastro, edição, exclusão e filtro de ativos por categoria.
-- Busca de ativos por nome no Dashboard.
-- Modo de privacidade no Dashboard, com preferência salva por conta neste navegador.
-- Meta mensal de renda passiva salva localmente por ID interno da conta.
-- Ordenação da lista de ativos por nome, investimento, rendimento ou Dividend Yield, sem recarregar.
-- Participação percentual de cada ativo no total da carteira, com indicador visual na tela de detalhes.
-- Dashboard com indicadores da carteira e gráfico de distribuição entre FIIs e ações.
-- Exportação da carteira do usuário autenticado em CSV compatível com Excel.
-- Resumo de valor investido, proventos mensais informados e DY da carteira.
-- Perfil com edição de dados e envio de foto.
-- Proteção CSRF nos formulários e ações que alteram dados.
+Funcionalidades
+- Cadastro de usuários, autenticação e edição de perfil.
+- Cadastro, edição e exclusão de ativos por usuário.
+- Busca por nome, filtro por categoria e ordenação por valor investido, proventos ou rendimento percentual.
+- Visualização da participação de cada ativo e da distribuição do capital por categoria.
+- Acompanhamento da meta mensal em reais e opção de ocultar valores na tela.
+- Exportação dos detalhes da carteira em CSV.
+Gestão de ativos
+A lista permite comparar posições e identificar os ativos que ficaram abaixo da referência mensal de 1% definida no projeto.
+<img width="1353" height="766" alt="image" src="https://github.com/user-attachments/assets/b74b7ae1-6051-41ef-86b2-022ca0bb7838" />
+— Lista de ativos
 
-## Regra de cálculo
+Detalhes financeiros
+O Dividend Yield (DY) mensal sobre o custo mostra a relação entre os proventos do mês e o total pago. Para calcular o percentual da carteira, o Rendfy divide a soma dos proventos pelo total investido. Assim, cada posição tem um peso proporcional ao seu custo.
+<img width="1364" height="768" alt="image" src="https://github.com/user-attachments/assets/b58bc6ee-481a-4c8d-bb2c-9d0093489e19" />
+ — Resumo financeiro
 
-O DY mensal de cada ativo é calculado pela fórmula:
 
-```text
-DY mensal (%) = (quantidade × dividendo por unidade no mês ÷ total investido) × 100
-```
+Visualização no celular
+O usuário pode consultar os indicadores e acompanhar a meta mensal em uma tela menor. O modo de privacidade permite ocultar os valores ao compartilhar a tela.
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/9e0e8b1d-078b-433e-b329-5ef18c38b323" />
+— Versão mobile
 
-O status visual considera negativo somente um DY menor ou igual a zero. Um valor positivo abaixo de 1% continua sendo positivo.
+Tecnologias
+- Front-end — HTML, CSS e JavaScript para a interface responsiva, os filtros e a ordenação.
+- Visualização de dados — Chart.js para o gráfico de distribuição da carteira.
+- Back-end — PHP para autenticação, validação, cálculos e geração do CSV.
+- Banco de dados — MySQL com acesso via PDO e consultas parametrizadas.
+Requisitos
+Para executar o projeto localmente, utilize Apache, PHP com suporte a PDO para MySQL e um banco MySQL ou MariaDB. O XAMPP reúne esses componentes e inclui o phpMyAdmin.
+Configuração e execução local
+1. Ambiente
+Baixe o repositório e extraia a pasta com o nome Rendfy dentro de htdocs do XAMPP. Inicie o Apache e o MySQL pelo painel de controle.
+2. Banco de dados
+Abra o phpMyAdmin e importe o [script de criação do banco](backend/database/Rendfy.sql). Se o script exigir um banco já existente, crie e selecione um banco vazio antes da importação. Confira os dados de conexão na [pasta de banco de dados](backend/database/).
+3. Aplicação
+Abra o Rendfy no navegador, crie uma conta de teste e cadastre ativos fictícios. Para visualizar a distribuição por categoria, inclua pelo menos uma ação e um fundo imobiliário.
+Estrutura
+- [Dashboard](Dashboard.php) — visão geral, gestão de ativos e acompanhamento da meta.
+- [Detalhes financeiros](Detalhes_financeiros.php) — indicadores por ativo e resumo da carteira.
+- [Regras financeiras](backend/domain/calculos_financeiros.php) — cálculos compartilhados pelas páginas.
+- [Testes](tests/run.php) — verificações das regras financeiras e validações.
+Observações
+Os dados são informados manualmente. O rendimento exibido considera os proventos do mês e o custo de aquisição, sem incluir oscilações de preço. A referência de 1% serve para classificar os ativos dentro do projeto e é independente da meta em reais, que fica salva no navegador.
+Autor
+Felipe Stevanato Ribeiro
 
-`vPago` representa o total investido no ativo. `vRecebido` representa o dividendo por cota ou ação no mês informado. O sistema ainda mantém apenas o valor do mês atual; não há histórico de movimentações nem série histórica de proventos.
-
-## Tecnologias
-
-- PHP e PDO
-- MySQL ou MariaDB
-- HTML, CSS e JavaScript
-- Font Awesome via CDN
-- Chart.js via CDN para o gráfico de distribuição
-
-Não há dependências PHP externas nem etapa de build de frontend.
-
-## Executar localmente
-
-1. Coloque o projeto em uma pasta servida pelo Apache, por exemplo `C:\xampp\htdocs\Rendfy`.
-2. Inicie Apache e MySQL pelo painel do XAMPP.
-3. No phpMyAdmin, crie ou selecione o banco `Rendify_Calc_Invest` e importe [`backend/database/Rendfy.sql`](backend/database/Rendfy.sql). O nome do banco preserva a compatibilidade com instalações anteriores.
-4. Copie `.env.example` para `.env` na raiz do projeto e ajuste host, porta, banco, usuário e senha para o seu MySQL. O `.env` local é ignorado pelo Git.
-5. Abra `http://localhost/Rendfy/`.
-
-O usuário padrão do MySQL no XAMPP costuma ser `root` sem senha, mas configure os valores conforme o seu ambiente. Não use credenciais locais em ambientes públicos.
-
-## Estrutura
-
-```text
-Rendfy/
-├── backend/
-│   ├── database/       # conexão PDO, CRUD e esquema SQL
-│   ├── domain/         # cálculo financeiro e validações
-│   ├── security/       # proteção CSRF
-│   └── Recebe*.php     # processadores dos formulários
-├── frontend/css/       # estilos da aplicação
-├── uploads/            # fotos de perfil
-├── .env.example        # modelo de configuração local
-└── *.php               # páginas da aplicação
-```
-
-## Segurança e configuração
-
-- Configure as credenciais somente no `.env` local; não publique esse arquivo.
-- O diretório `uploads/` precisa permitir gravação pelo Apache para envio de fotos.
-- As ações de criação, edição e exclusão validam os dados no servidor e usam tokens CSRF.
-- A conexão PDO usa prepared statements nativos e mensagens genéricas para falhas de conexão.
-
-## Testes
-
-Execute os testes das regras financeiras e validações com o PHP CLI:
-
-```bash
-php tests/run.php
-```
-
-Na tela de detalhes financeiros, use **Exportar CSV** para baixar os ativos da conta autenticada. O arquivo usa UTF-8 com BOM, separador por ponto e vírgula e valores decimais com vírgula, adequado ao Excel em português brasileiro.
-
-## Limitações conhecidas
-
-- O histórico mensal de proventos ainda não é armazenado; projeções e gráficos históricos dependem dessa evolução do banco.
-- O cadastro pede o total investido e o dividendo por unidade do mês; mantenha esses significados consistentes ao inserir dados.
-- O projeto não fornece recomendação de compra ou venda de ativos.
+GitHub · LinkedIn
