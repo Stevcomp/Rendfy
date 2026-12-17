@@ -6,6 +6,9 @@ Aplicação web em PHP e MySQL para organizar uma carteira de investimentos e ac
 
 - Cadastro e autenticação de contas com senha armazenada por hash.
 - Cadastro, edição, exclusão e filtro de ativos por categoria.
+- Busca de ativos por nome no Dashboard.
+- Dashboard com indicadores da carteira e gráfico de distribuição entre FIIs e ações.
+- Exportação da carteira do usuário autenticado em CSV compatível com Excel.
 - Resumo de valor investido, proventos mensais informados e DY da carteira.
 - Perfil com edição de dados e envio de foto.
 - Proteção CSRF nos formulários e ações que alteram dados.
@@ -28,6 +31,7 @@ O status visual considera negativo somente um DY menor ou igual a zero. Um valor
 - MySQL ou MariaDB
 - HTML, CSS e JavaScript
 - Font Awesome via CDN
+- Chart.js via CDN para o gráfico de distribuição
 
 Não há dependências PHP externas nem etapa de build de frontend.
 
@@ -70,6 +74,8 @@ Execute os testes das regras financeiras e validações com o PHP CLI:
 ```bash
 php tests/run.php
 ```
+
+Na tela de detalhes financeiros, use **Exportar CSV** para baixar os ativos da conta autenticada. O arquivo usa UTF-8 com BOM, separador por ponto e vírgula e valores decimais com vírgula, adequado ao Excel em português brasileiro.
 
 ## Limitações conhecidas
 

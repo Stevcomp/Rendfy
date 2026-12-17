@@ -80,7 +80,7 @@ if (!$dadosPerfil) {
 
             <?php if (isset($_GET['sucesso'])): ?>
                 <div class="alerta alerta-sucesso">
-                    <i class="fas fa-check-circle"></i> Dados updated com sucesso!
+                    <i class="fas fa-check-circle"></i> Dados atualizados com sucesso!
                 </div>
             <?php endif; ?>
 

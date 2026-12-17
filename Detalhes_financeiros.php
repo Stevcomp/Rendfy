@@ -63,7 +63,7 @@ $rentabilidadeMensal = ($totalInvestido > 0)
     <main class="content-wrapper">
 
         <div class="card-rentabilidade">
-            <p class="rentabilidade-label">Rentabilidade do Mês</p>
+            <p class="rentabilidade-label">Dividend Yield mensal</p>
             <p class="rentabilidade-valor <?php echo retornoEhNegativo($rentabilidadeMensal) ? 'negativo' : 'positivo'; ?>">
                 <?php echo number_format($rentabilidadeMensal, 2, ',', '.'); ?>%
             </p>
@@ -71,10 +71,10 @@ $rentabilidadeMensal = ($totalInvestido > 0)
                 <?php if (empty($ativos)): ?>
                     Nenhum ativo cadastrado ainda.
                 <?php elseif (!retornoEhNegativo($rentabilidadeMensal)): ?>
-                    🎉 Este mês seus ativos renderam
-                    <strong><?php echo number_format($rentabilidadeMensal, 2, ',', '.'); ?>%</strong>!!
+                    <i class="fas fa-check-circle" aria-hidden="true"></i> Neste mês, seus ativos renderam
+                    <strong><?php echo number_format($rentabilidadeMensal, 2, ',', '.'); ?>%.</strong>
                 <?php else: ?>
-                    ⚠️ Rendimento da carteira: <?php echo number_format($rentabilidadeMensal, 2, ',', '.'); ?>% este mês.
+                    <i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Rendimento da carteira: <?php echo number_format($rentabilidadeMensal, 2, ',', '.'); ?>% neste mês.
                 <?php endif; ?>
             </p>
         </div>
@@ -119,7 +119,10 @@ $rentabilidadeMensal = ($totalInvestido > 0)
 
         <?php if (!empty($ativos)): ?>
             <section class="tabela-container">
-                <h3 class="tabela-titulo"><i class="fas fa-table"></i> Composição da Carteira</h3>
+                <div class="tabela-cabecalho">
+                    <h3 class="tabela-titulo"><i class="fas fa-table"></i> Composição da carteira</h3>
+                    <a class="btn-exportar" href="backend/Exportar_csv.php"><i class="fas fa-file-csv" aria-hidden="true"></i> Exportar CSV</a>
+                </div>
                 <div class="tabela-wrapper">
                     <table class="tabela-ativos">
                         <thead>

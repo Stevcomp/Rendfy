@@ -146,19 +146,69 @@ body.page-style7 .card-rentabilidade {
 body.page-style7 .tabela-ativos td,
 body.page-style7 .tabela-ativos th { border-color: var(--rf-border); }
 
+/* Resumo, busca e gráfico do Dashboard. */
+body.page-style3 .dashboard-resumo {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+}
+body.page-style3 .dashboard-card,
+body.page-style3 .dashboard-grafico {
+    padding: 18px 20px;
+    border: 1px solid var(--rf-border);
+    border-radius: var(--rf-radius);
+    background: var(--rf-surface);
+}
+body.page-style3 .dashboard-card { display: grid; gap: 5px; }
+body.page-style3 .dashboard-card i { color: var(--rf-accent); font-size: 16px; }
+body.page-style3 .dashboard-card span { color: var(--rf-muted); font-size: 13px; }
+body.page-style3 .dashboard-card strong { font-size: clamp(18px, 2vw, 23px); }
+body.page-style3 .dashboard-grafico { margin-bottom: 20px; }
+body.page-style3 .dashboard-grafico h2 { margin: 0 0 12px; font-size: 17px; }
+body.page-style3 .grafico-carteira { width: min(100%, 300px); height: 250px; margin: 0 auto; }
+body.page-style3 .grafico-alternativa,
+body.page-style3 .grafico-vazio { color: var(--rf-muted); text-align: center; font-size: 13px; }
+body.page-style3 .busca-ativos { display: grid; gap: 7px; width: min(100%, 420px); margin: 0 0 16px; }
+body.page-style3 .busca-ativos label { color: var(--rf-muted); font-size: 13px; font-weight: 600; }
+body.page-style3 .busca-ativos input { width: 100%; padding: 0 12px; }
+body.page-style3 .busca-vazia { color: var(--rf-muted); margin: 0; }
+body.page-style3 .ativo-linha-container[hidden] { display: none; }
+body.page-style3 .cadastro-container h2 { margin-bottom: 18px; font-size: 20px; }
+body.page-style3 .form-cadastro { gap: 12px; align-items: center; }
+body.page-style3 .form-cadastro input,
+body.page-style3 .form-cadastro select { width: 100%; min-width: 0; padding: 0 12px; }
+body.page-style3 .form-cadastro .btn-submit { min-height: 44px; padding: 0 20px; }
+body.page-style3 .btn-submit,
+body.page-style3 .btn-perfil,
+body.page-style3 .btn-filtro,
+body.page-style7 .btn-exportar,
+body.page-style7 .btn-voltar { transition: background-color .18s ease, border-color .18s ease, transform .18s ease; }
+body.page-style3 .btn-filtro:hover,
+body.page-style7 .btn-exportar:hover { transform: translateY(-1px); }
+body.page-style7 .tabela-cabecalho { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+body.page-style7 .tabela-cabecalho .tabela-titulo { margin: 0; }
+body.page-style7 .btn-exportar { display: inline-flex; align-items: center; gap: 8px; padding: 9px 13px; border: 1px solid var(--rf-border); border-radius: 9px; color: var(--rf-text); background: var(--rf-raised); font-size: 13px; font-weight: 600; }
+body.page-style7 .btn-exportar:hover { border-color: var(--rf-accent); background: #202d46; }
+body.page-style7 .rentabilidade-frase { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 5px; }
+
 @media (max-width: 900px) {
     body.page-style3 .form-cadastro { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     body.page-style3 .ativo-linha-container { flex-direction: column; }
+    body.page-style3 .dashboard-resumo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 640px) {
     body.page-style3 .form-cadastro,
     body.page-style3 .rendimento-dados-grid { grid-template-columns: 1fr; }
+    body.page-style3 .dashboard-resumo { grid-template-columns: 1fr 1fr; gap: 9px; }
+    body.page-style3 .dashboard-card { padding: 14px; }
     body.page-style3 .rodape-status { position: static; padding: 18px; }
     body.page-style3 .status-container { flex-direction: column; gap: 14px; text-align: center; }
     body.page-style7 .blocos-resumo { grid-template-columns: 1fr; }
     body.page-style7 .rentabilidade-valor { font-size: clamp(40px, 12vw, 54px); }
     body[class*="page-style"] .header-container { gap: 12px; flex-wrap: wrap; }
+    body.page-style7 .tabela-cabecalho { align-items: flex-start; flex-direction: column; }
 }
 
 @media (prefers-reduced-motion: reduce) {
