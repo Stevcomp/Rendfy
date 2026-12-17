@@ -1,34 +1,14 @@
 <?php
 
 $caminhoEnv = dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . '.env';
-if (is_file($caminhoEnv) && is_readable($caminhoEnv)) {
-    foreach (file($caminhoEnv, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $linha) {
-        $linha = trim($linha);
-        if ($linha === '' || $linha[0] === '#' || strpos($linha, '=') === false) {
-            continue;
-        }
+$config = is_file($caminhoEnv) ? parse_ini_file($caminhoEnv, false, INI_SCANNER_RAW) : [];
+$config = $config ?: [];
 
-        [$chave, $valor] = explode('=', $linha, 2);
-        $chave = trim($chave);
-        $valor = trim($valor);
-        if (!preg_match('/^[A-Z][A-Z0-9_]*$/', $chave) || getenv($chave) !== false) {
-            continue;
-        }
-
-        if (strlen($valor) >= 2 && $valor[0] === $valor[strlen($valor) - 1] && in_array($valor[0], ['"', "'"], true)) {
-            $valor = substr($valor, 1, -1);
-        }
-
-        putenv($chave . '=' . $valor);
-        $_ENV[$chave] = $valor;
-    }
-}
-
-$host = getenv('DB_HOST') !== false ? getenv('DB_HOST') : 'localhost';
-$port = getenv('DB_PORT') !== false ? getenv('DB_PORT') : '3306';
-$dbname = getenv('DB_NAME') !== false ? getenv('DB_NAME') : 'Rendify_Calc_Invest';
-$usuario = getenv('DB_USER') !== false ? getenv('DB_USER') : 'root';
-$senha = getenv('DB_PASSWORD') !== false ? getenv('DB_PASSWORD') : '';
+$host = $config['DB_HOST'] ?? 'localhost';
+$port = $config['DB_PORT'] ?? '3306';
+$dbname = $config['DB_NAME'] ?? 'Rendify_Calc_Invest';
+$usuario = $config['DB_USER'] ?? 'root';
+$senha = $config['DB_PASSWORD'] ?? '';
 
 try {
     $pdo = new PDO(
