@@ -212,6 +212,9 @@ body.page-style3 [hidden] { display: none !important; }
 body.page-style3 .ordenacao-ativos { display: grid; gap: 7px; width: min(100%, 420px); margin: 0 0 16px; }
 body.page-style3 .ordenacao-ativos label { color: var(--rf-muted); font-size: 13px; font-weight: 600; }
 body.page-style3 .ordenacao-ativos select { width: 100%; padding: 0 12px; }
+body.page-style3 .controles-ativos { display: grid; grid-template-columns: minmax(240px, 420px) minmax(240px, 420px); gap: 16px; align-items: start; }
+body.page-style3 .controles-ativos .busca-ativos,
+body.page-style3 .controles-ativos .ordenacao-ativos { width: 100%; }
 body.page-style3 .ativo-linha-container[hidden] { display: none; }
 body.page-style3 .cadastro-container h2 { margin-bottom: 18px; font-size: 20px; }
 body.page-style3 .form-cadastro { gap: 12px; align-items: center; }
@@ -241,6 +244,7 @@ body.page-style7 .rentabilidade-frase { display: flex; justify-content: center; 
 }
 
 @media (max-width: 640px) {
+    body.page-style3 .controles-ativos { grid-template-columns: 1fr; gap: 0; }
     body.page-style3 .form-cadastro,
     body.page-style3 .rendimento-dados-grid { grid-template-columns: 1fr; }
     body.page-style3 .dashboard-resumo { grid-template-columns: 1fr 1fr; gap: 9px; }

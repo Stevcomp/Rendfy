@@ -237,15 +237,16 @@ $dyCarteira = $totalGeralInvestido > 0
                 class="btn-filtro <?php echo $filtro === 'acao' ? 'ativo' : ''; ?>">Ações</a>
         </div>
 
-        <div class="busca-ativos">
-            <label for="buscaAtivos"><i class="fas fa-search" aria-hidden="true"></i> Buscar ativo</label>
-            <input type="search" id="buscaAtivos" placeholder="Digite o nome do ativo" autocomplete="off">
-            <p id="buscaSemResultado" class="busca-vazia" role="status" hidden>Nenhum ativo encontrado.</p>
-        </div>
+        <div class="controles-ativos">
+            <div class="busca-ativos">
+                <label for="buscaAtivos"><i class="fas fa-search" aria-hidden="true"></i> Buscar ativo</label>
+                <input type="search" id="buscaAtivos" placeholder="Digite o nome do ativo" autocomplete="off">
+                <p id="buscaSemResultado" class="busca-vazia" role="status" hidden>Nenhum ativo encontrado.</p>
+            </div>
 
-        <div class="ordenacao-ativos">
-            <label for="ordenarAtivos"><i class="fas fa-sort" aria-hidden="true"></i> Ordenar por</label>
-            <select id="ordenarAtivos">
+            <div class="ordenacao-ativos">
+                <label for="ordenarAtivos"><i class="fas fa-sort" aria-hidden="true"></i> Ordenar por</label>
+                <select id="ordenarAtivos">
                 <option value="original">Mais recentes</option>
                 <option value="nome-asc">Nome: A a Z</option>
                 <option value="nome-desc">Nome: Z a A</option>
@@ -255,7 +256,8 @@ $dyCarteira = $totalGeralInvestido > 0
                 <option value="rendimento-asc">Menor rendimento mensal</option>
                 <option value="dy-desc">Maior Dividend Yield</option>
                 <option value="dy-asc">Menor Dividend Yield</option>
-            </select>
+                </select>
+            </div>
         </div>
 
         <section class="inventario-container" id="listaAtivos">
