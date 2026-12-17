@@ -1,6 +1,7 @@
 <?php
 // Inicia ou retoma a sessão ativa do usuário no servidor
 session_start();
+require_once __DIR__ . '/security/csrf.php';
 
 // Bloqueia o acesso se o usuário não estiver autenticado e redireciona para o login
 if (!isset($_SESSION['logado']) || $_SESSION['logado'] !== true) {
@@ -12,7 +13,11 @@ if (!isset($_SESSION['logado']) || $_SESSION['logado'] !== true) {
 require_once __DIR__ . '/database/crud.php';
 
 // Captura e força a conversão do ID do ativo recebido via parâmetro URL GET
-$id = intval($_GET['id'] ?? 0);
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !validarTokenCsrf($_POST['csrf_token'] ?? null)) {
+    http_response_code(403);
+    exit('Solicitação inválida. Atualize a página e tente novamente.');
+}
+$id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT) ?: 0;
 // Captura e forma o ID do usuário conectado com segurança
 $usuario_id = intval($_SESSION['usuario_id']);
 

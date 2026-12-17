@@ -1,5 +1,20 @@
 /* Rendify: estilos originais consolidados por tela. */
 
+/* Botões usados nos formulários de ações do perfil e da carteira. */
+body.page-style4 .perfil-container form { margin-top: 12px; }
+body.page-style4 .perfil-container button.btn-sair,
+body.page-style4 .perfil-container button.btn-excluir-conta {
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+}
+body.page-style3 .card-acoes form { display: inline; }
+body.page-style3 .card-acoes button.btn-excluir {
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
 /* ===== Tela 1 ===== */
 body.page-style1, body.page-style1 *{
     margin: 0;

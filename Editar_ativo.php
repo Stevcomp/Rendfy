@@ -1,6 +1,7 @@
 <?php
 // Inicia ou retoma a sessão ativa do usuário no servidor
 session_start();
+require_once __DIR__ . '/backend/security/csrf.php';
 
 // Bloqueia o acesso se o usuário não estiver autenticado e redireciona para o login
 if (!isset($_SESSION['logado']) || $_SESSION['logado'] !== true) {
@@ -65,6 +66,7 @@ $tipos_fundo = ['Papel', 'Tijolo', 'FOF', 'Agro', 'Híbrido', 'Desenvolvimento',
 
             <form action="backend/RecebeEdicao_ativo.php" method="POST" class="form-editar">
                 <input type="hidden" name="id" value="<?php echo $ativo['id']; ?>">
+                <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(tokenCsrf(), ENT_QUOTES, 'UTF-8'); ?>">
 
                 <div>
                     <label>Nome do Ativo</label>

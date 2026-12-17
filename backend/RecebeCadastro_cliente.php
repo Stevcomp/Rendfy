@@ -1,12 +1,17 @@
 <?php
 // Inicia ou retoma a sessão ativa do usuário no servidor
 session_start();
+require_once __DIR__ . '/security/csrf.php';
 
 // Importa as operações do banco de dados (que agora também trazem a conexão embutida)
 require_once __DIR__ . '/database/crud.php';
 
 // Avalia se a requisição atual foi enviada utilizando o método seguro POST
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!validarTokenCsrf($_POST['csrf_token'] ?? null)) {
+        http_response_code(403);
+        exit('Solicitação inválida. Atualize a página e tente novamente.');
+    }
 
     // Aplica uma expressão regular para filtrar e manter estritamente números no CPF digitado
     $cpf = preg_replace('/[^0-9]/', '', $_POST['cpf'] ?? '');
@@ -25,6 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // Compara o registro localizado e valida o hash da senha usando criptografia nativa
     if ($usuario && password_verify($senha, $usuario['senha'])) {
+        session_regenerate_id(true);
         // Define as chaves globais de sessão autenticando e guardando a identidade do cliente
         $_SESSION['logado'] = true;
         $_SESSION['usuario_id'] = $usuario['id'];

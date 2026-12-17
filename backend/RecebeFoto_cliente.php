@@ -1,6 +1,7 @@
 <?php
 // Inicia ou retoma a sessão ativa do usuário no servidor
 session_start();
+require_once __DIR__ . '/security/csrf.php';
 
 // Bloqueia o acesso se o usuário não estiver autenticado e redireciona para o login
 if (!isset($_SESSION['logado']) || $_SESSION['logado'] !== true) {
@@ -15,6 +16,10 @@ $usuario_id = intval($_SESSION['usuario_id']);
 
 // Garante que o script só processe requisições via POST contendo arquivos anexados
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['foto'])) {
+    if (!validarTokenCsrf($_POST['csrf_token'] ?? null)) {
+        http_response_code(403);
+        exit('Solicitação inválida. Atualize a página e tente novamente.');
+    }
     // Aloca os metadados do arquivo enviado em uma variável local de controle
     $arquivo = $_FILES['foto'];
 

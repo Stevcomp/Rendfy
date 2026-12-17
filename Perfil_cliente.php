@@ -1,6 +1,7 @@
 <?php
 // Inicia ou retoma a sessão ativa do usuário no servidor
 session_start();
+require_once __DIR__ . '/backend/security/csrf.php';
 
 // Bloqueia o acesso se o usuário não estiver autenticado e redireciona para o login
 if (!isset($_SESSION['logado']) || $_SESSION['logado'] !== true) {
@@ -68,6 +69,7 @@ $senhaMascarada = '••••••••';
                 </div>
 
                 <form action="backend/RecebeFoto_cliente.php" method="POST" enctype="multipart/form-data" id="form-foto">
+                    <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(tokenCsrf(), ENT_QUOTES, 'UTF-8'); ?>">
                     <label for="input-foto" class="btn-upload-foto">
                         <i class="fas fa-camera"></i> Alterar Foto
                     </label>
@@ -120,14 +122,15 @@ $senhaMascarada = '••••••••';
                 <i class="fas fa-chart-line"></i> Ir para Meus Investimentos
             </a>
 
-            <a href="backend/Logout_cliente.php" class="btn-sair">
-                <i class="fas fa-sign-out-alt"></i> Sair da Conta
-            </a>
+            <form action="backend/Logout_cliente.php" method="POST">
+                <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(tokenCsrf(), ENT_QUOTES, 'UTF-8'); ?>">
+                <button type="submit" class="btn-sair"><i class="fas fa-sign-out-alt"></i> Sair da Conta</button>
+            </form>
 
-            <a href="#" class="btn-excluir-conta"
-                onclick="if(confirm('Tem certeza que deseja excluir sua conta? Esta ação é irreversível e todos os seus dados serão apagados.')) window.location.href='backend/Excluir_cliente.php';">
-                <i class="fas fa-trash-alt"></i> Excluir Minha Conta Permanentemente
-            </a>
+            <form action="backend/Excluir_cliente.php" method="POST" onsubmit="return confirm('Tem certeza que deseja excluir sua conta? Esta ação é irreversível e todos os seus dados serão apagados.');">
+                <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(tokenCsrf(), ENT_QUOTES, 'UTF-8'); ?>">
+                <button type="submit" class="btn-excluir-conta"><i class="fas fa-trash-alt"></i> Excluir Minha Conta Permanentemente</button>
+            </form>
 
         </section>
     </main>

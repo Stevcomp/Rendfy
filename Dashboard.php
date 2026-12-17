@@ -1,6 +1,7 @@
 <?php
 // ── Inicia a sessão para acessar variáveis de sessão do usuário ──
 session_start();
+require_once __DIR__ . '/backend/security/csrf.php';
 
 // ── Controle de acesso: redireciona para login se o usuário não estiver autenticado ──
 if (!isset($_SESSION['logado']) || $_SESSION['logado'] !== true) {
@@ -112,6 +113,7 @@ foreach ($todosAtivos as $item) {
         <section class="cadastro-container">
             <h2><i class="fas fa-plus-circle"></i> Cadastrar Novo Ativo</h2>
             <form action="backend/RecebeCadastro_ativo.php" method="POST" class="form-cadastro">
+                <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(tokenCsrf(), ENT_QUOTES, 'UTF-8'); ?>">
                 <div class="input-grupo">
                     <input type="text" name="nome" placeholder="Nome do ativo" required>
                 </div>
@@ -175,10 +177,13 @@ foreach ($todosAtivos as $item) {
                                     title="Editar">
                                     <i class="fas fa-edit"></i>
                                 </a>
-                                <a href="backend/RecebeExclusao_ativo.php?id=<?php echo $ativo['id']; ?>"
-                                    class="btn-acao-edicao btn-excluir" title="Excluir">
-                                    <i class="fas fa-trash-alt"></i>
-                                </a>
+                                <form action="backend/RecebeExclusao_ativo.php" method="POST" onsubmit="return confirm('Excluir este ativo da carteira?');">
+                                    <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(tokenCsrf(), ENT_QUOTES, 'UTF-8'); ?>">
+                                    <input type="hidden" name="id" value="<?php echo (int) $ativo['id']; ?>">
+                                    <button type="submit" class="btn-acao-edicao btn-excluir" title="Excluir" aria-label="Excluir ativo">
+                                        <i class="fas fa-trash-alt"></i>
+                                    </button>
+                                </form>
                             </div>
 
                             <div class="produto-info-area">

@@ -1,12 +1,17 @@
 <?php
 // Inicia ou retoma a sessão ativa do usuário no servidor
 session_start();
+require_once __DIR__ . '/security/csrf.php';
 
 // Importa as operações do banco de dados (que agora também trazem a conexão embutida)
 require_once __DIR__ . '/database/crud.php';
 
 // Garante que o script só processe requisições enviadas pelo método POST
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!validarTokenCsrf($_POST['csrf_token'] ?? null)) {
+        http_response_code(403);
+        exit('Solicitação inválida. Atualize a página e tente novamente.');
+    }
 
     // Captura e limpa os espaços em branco das entradas textuais do formulário
     $nome = trim($_POST['nome_cliente'] ?? '');

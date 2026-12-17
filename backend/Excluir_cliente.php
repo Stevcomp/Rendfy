@@ -1,11 +1,16 @@
 <?php
 // Inicia ou retoma a sessão ativa do usuário no servidor
 session_start();
+require_once __DIR__ . '/security/csrf.php';
 
 // Bloqueia o acesso se o usuário não estiver autenticado e redireciona para o login
 if (!isset($_SESSION['logado']) || $_SESSION['logado'] !== true) {
     header("Location: ../Index.php");
     exit;
+}
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !validarTokenCsrf($_POST['csrf_token'] ?? null)) {
+    http_response_code(403);
+    exit('Solicitação inválida. Atualize a página e tente novamente.');
 }
 
 // Importa as operações do banco de dados (que agora também trazem a conexão embutida)

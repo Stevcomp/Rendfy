@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/backend/security/csrf.php'; ?>
 <!DOCTYPE html>
 <html lang="pt-br">
 
@@ -11,7 +12,7 @@
 
 <body class="page-style1">
 
-    <?php
+<?php
     // Mapeia e define flags booleanas seguras avaliando os parâmetros de feedback recebidos via URL
     $mostrar_erro = isset($_GET['erro']) && $_GET['erro'] == 1;
     $mostrar_sucesso = isset($_GET['sucesso']) && $_GET['sucesso'] == 1;
@@ -53,6 +54,7 @@
             <h1>Faça Seu Login Para Acessar Nosso Sistema</h1>
 
             <form method="POST" action="backend/RecebeCadastro_cliente.php" autocomplete="off">
+                <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(tokenCsrf(), ENT_QUOTES, 'UTF-8'); ?>">
                 <input type="text" placeholder="CPF (apenas números)" name="cpf" maxlength="11"
                     oninput="this.value = this.value.replace(/[^0-9]/g, '');" required>
                 <input type="password" placeholder="Senha" name="senha" required>
