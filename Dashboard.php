@@ -358,7 +358,7 @@ $dyCarteira = $totalGeralInvestido > 0
                     <span class="alerta-verde">Todos os ativos com rendimento adequado!</span>
                 <?php else: ?>
                     <i class="fas fa-exclamation-triangle icone-vermelho"></i>
-                    <span class="alerta-vermelho">Alerta: <?php echo $ativosInadequados; ?> ativo(s) com rendimento menor ou igual a zero.</span>
+                    <span class="alerta-vermelho">Alerta: <?php echo $ativosInadequados; ?> ativo(s) com rendimento menor ou igual a 1%.</span>
                 <?php endif; ?>
             </span>
             <div class="status-financeiro">
