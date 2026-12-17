@@ -1537,6 +1537,16 @@ body.page-style3 .rodape-status {
     color: var(--rf-text);
 }
 
+body.page-style3 .rodape-status { padding-top: 17px; padding-bottom: 17px; }
+body.page-style3 .status-container { font-size: 15px; }
+body.page-style3 .status-container > span > i { font-size: 17px; }
+body.page-style3 .btn-ver-detalhes { gap: 7px; padding: 7px 11px; border: 1px solid var(--rf-border); border-radius: 8px; font-size: 14px; }
+
+@media (max-width: 640px) {
+    body.page-style3 .rodape-status { padding: 16px 18px; }
+    body.page-style3 .status-container { font-size: 14px; }
+}
+
 body.page-style3 .btn-filtro:not(.ativo):hover,
 body.page-style4 .btn-voltar-painel:hover,
 body.page-style4 .btn-upload-foto:hover,
