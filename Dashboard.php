@@ -360,9 +360,6 @@ $dyCarteira = $totalGeralInvestido > 0
                 <?php endif; ?>
             </span>
             <div class="status-financeiro">
-                <span class="valor-total-label">Total Investido Acumulado</span>
-                <span class="valor-total-destaque">R$
-                    <?php echo number_format($totalGeralInvestido, 2, ',', '.'); ?></span>
                 <a href="Detalhes_financeiros.php" class="btn-ver-detalhes">
                     <i class="fas fa-chart-bar"></i> Ver detalhes
                 </a>
