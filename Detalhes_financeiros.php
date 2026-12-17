@@ -63,13 +63,13 @@ $rentabilidadeMensal = ($totalInvestido > 0)
 
         <div class="card-rentabilidade">
             <p class="rentabilidade-label">Rentabilidade do Mês</p>
-            <p class="rentabilidade-valor <?php echo $rentabilidadeMensal > 1 ? 'positivo' : 'negativo'; ?>">
+            <p class="rentabilidade-valor <?php echo $rentabilidadeMensal <= 0 ? 'negativo' : 'positivo'; ?>">
                 <?php echo number_format($rentabilidadeMensal, 2, ',', '.'); ?>%
             </p>
             <p class="rentabilidade-frase">
                 <?php if (empty($ativos)): ?>
                     Nenhum ativo cadastrado ainda.
-                <?php elseif ($rentabilidadeMensal >= 1): ?>
+                <?php elseif ($rentabilidadeMensal > 0): ?>
                     🎉 Este mês seus ativos renderam
                     <strong><?php echo number_format($rentabilidadeMensal, 2, ',', '.'); ?>%</strong>!!
                 <?php else: ?>

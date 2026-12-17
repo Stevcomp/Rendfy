@@ -77,7 +77,7 @@ foreach ($todosAtivos as $item) {
     // Calcula a porcentagem real sobre o valor investido
     $rendimentoPorcentagem = $indicadores['rendimentoPercentual'];
     
-    if ($rendimentoPorcentagem < 1) {
+    if ($rendimentoPorcentagem <= 0) {
         $ativosInadequados++;
     }
 }
@@ -187,7 +187,7 @@ foreach ($todosAtivos as $item) {
                                 <h4 class="produto-nome"><?php echo htmlspecialchars($ativo['nome']); ?></h4>
 
                                 <div class="produto-status">
-                                    <?php if ($indicadores['rendimentoPercentual'] < 1): ?>
+                                    <?php if ($indicadores['rendimentoPercentual'] <= 0): ?>
                                         <span class="status-badge badge-critico">Inadequado</span>
                                     <?php else: ?>
                                         <span class="status-badge badge-adequado">Adequado</span>
@@ -227,7 +227,7 @@ foreach ($todosAtivos as $item) {
                                 <div class="rendimento-item-box">
                                     <span class="rendimento-label">Dividend Yield</span>
                                     <span
-                                        class="valor-destaque <?php echo ($indicadores['rendimentoPercentual'] < 1) ? 'valor-vermelho' : 'valor-verde'; ?>">
+                                        class="valor-destaque <?php echo ($indicadores['rendimentoPercentual'] <= 0) ? 'valor-vermelho' : 'valor-verde'; ?>">
                                         <?php echo number_format($indicadores['rendimentoPercentual'], 2, ',', '.') . '%'; ?>
                                     </span>
                                     <small class="valor-sub">Rendimento Mensal</small>
@@ -254,8 +254,7 @@ foreach ($todosAtivos as $item) {
                     <span class="alerta-verde">Todos os ativos com rendimento adequado!</span>
                 <?php else: ?>
                     <i class="fas fa-exclamation-triangle icone-vermelho"></i>
-                    <span class="alerta-vermelho">Alerta: <?php echo $ativosInadequados; ?> ativo(s) com rendimento abaixo
-                        de 1%.</span>
+                    <span class="alerta-vermelho">Alerta: <?php echo $ativosInadequados; ?> ativo(s) com rendimento menor ou igual a zero.</span>
                 <?php endif; ?>
             </span>
             <div class="status-financeiro">
