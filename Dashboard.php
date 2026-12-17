@@ -22,6 +22,7 @@ if ($horaAtual >= 5 && $horaAtual < 12) {
 
 // ── Carrega o arquivo de funções CRUD (readAll, create, update, delete) ──
 require_once __DIR__ . '/backend/database/crud.php';
+require_once __DIR__ . '/backend/domain/calculos_financeiros.php';
 
 // ── Recupera o ID do usuário logado e o filtro de categoria da URL ──
 $usuario_id = intval($_SESSION['usuario_id']);
@@ -67,13 +68,14 @@ $totalGeralInvestido = 0;
 $ativosInadequados = 0;
 
 foreach ($todosAtivos as $item) {
-    $totalGeralInvestido += $item['vPago'];
+    $indicadores = calcularIndicadoresAtivo($item);
+    $totalGeralInvestido += $indicadores['totalInvestido'];
     
     // Multiplica o valor por cota pela quantidade para ter o rendimento TOTAL do ativo
-    $rendimentoTotalAtivo = $item['quantidade'] * $item['vRecebido'];
+    $rendimentoTotalAtivo = $indicadores['rendimentoTotal'];
     
     // Calcula a porcentagem real sobre o valor investido
-    $rendimentoPorcentagem = ($item['vPago'] > 0) ? ($rendimentoTotalAtivo / $item['vPago']) * 100 : 0;
+    $rendimentoPorcentagem = $indicadores['rendimentoPercentual'];
     
     if ($rendimentoPorcentagem < 1) {
         $ativosInadequados++;
@@ -162,7 +164,7 @@ foreach ($todosAtivos as $item) {
 
                 <?php foreach ($estoque as $ativo):
                     // ── Sistema que calcula o DY para facilitar o mesmo calculo em outras páginas ──
-                    include 'DY_calculo.php';
+                    $indicadores = calcularIndicadoresAtivo($ativo);
                     ?>
 
                     <div class="ativo-linha-container">
@@ -185,7 +187,7 @@ foreach ($todosAtivos as $item) {
                                 <h4 class="produto-nome"><?php echo htmlspecialchars($ativo['nome']); ?></h4>
 
                                 <div class="produto-status">
-                                    <?php if ($rendimentoPct < 1): ?>
+                                    <?php if ($indicadores['rendimentoPercentual'] < 1): ?>
                                         <span class="status-badge badge-critico">Inadequado</span>
                                     <?php else: ?>
                                         <span class="status-badge badge-adequado">Adequado</span>
@@ -211,22 +213,22 @@ foreach ($todosAtivos as $item) {
                                 <div class="rendimento-item-box">
                                     <span class="rendimento-label">Total Investido</span>
                                     <span class="valor-destaque valor-branco">R$
-                                        <?php echo number_format($totalAtivo, 2, ',', '.'); ?></span>
+                                        <?php echo number_format($indicadores['totalInvestido'], 2, ',', '.'); ?></span>
                                 </div>
 
                                 <div class="rendimento-item-box">
                                     <span class="rendimento-label">Rendimento Recebido</span>
                                     <span class="valor-destaque valor-verde">R$
-                                        <?php echo number_format($ativo['quantidade'] * $ativo['vRecebido'], 2, ',', '.'); ?></span>
+                                        <?php echo number_format($indicadores['rendimentoTotal'], 2, ',', '.'); ?></span>
                                     <small class="valor-sub">R$
-                                        <?php echo number_format($ativo['vRecebido'], 2, ',', '.'); ?>/cota</small>
+                                        <?php echo number_format($indicadores['rendimentoPorCota'], 2, ',', '.'); ?>/cota</small>
                                 </div>
 
                                 <div class="rendimento-item-box">
                                     <span class="rendimento-label">Dividend Yield</span>
                                     <span
-                                        class="valor-destaque <?php echo ($rendimentoPct < 1) ? 'valor-vermelho' : 'valor-verde'; ?>">
-                                        <?php echo number_format($rendimentoPct, 2, ',', '.') . '%'; ?>
+                                        class="valor-destaque <?php echo ($indicadores['rendimentoPercentual'] < 1) ? 'valor-vermelho' : 'valor-verde'; ?>">
+                                        <?php echo number_format($indicadores['rendimentoPercentual'], 2, ',', '.') . '%'; ?>
                                     </span>
                                     <small class="valor-sub">Rendimento Mensal</small>
                                 </div>

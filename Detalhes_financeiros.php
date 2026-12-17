@@ -10,6 +10,7 @@ if (!isset($_SESSION['logado']) || $_SESSION['logado'] !== true) {
 
 // Importa as operações do banco de dados
 require_once __DIR__ . '/backend/database/crud.php';
+require_once __DIR__ . '/backend/domain/calculos_financeiros.php';
 
 // Captura e forma o ID do usuário conectado com segurança
 $usuario_id = intval($_SESSION['usuario_id']);
@@ -23,8 +24,9 @@ $totalRendimento = 0;
 
 // Percorre a lista de ativos para calcular o montante investido total e o rendimento bruto do mês
 foreach ($ativos as $ativo) {
-    $totalInvestido += $ativo['vPago'];
-    $totalRendimento += ($ativo['quantidade'] * $ativo['vRecebido']);
+    $indicadores = calcularIndicadoresAtivo($ativo);
+    $totalInvestido += $indicadores['totalInvestido'];
+    $totalRendimento += $indicadores['rendimentoTotal'];
 }
 
 // Calcula a porcentagem geral de rentabilidade da carteira inteira
@@ -133,8 +135,7 @@ $rentabilidadeMensal = ($totalInvestido > 0)
                         <tbody>
                             <?php foreach ($ativos as $ativo):
                                 // USA O MESMO ARQUIVO DE CÁLCULO DO DASHBOARD
-                                include 'DY_calculo.php';
-                                $rendMes = $ativo['quantidade'] * $ativo['vRecebido'];
+                                $indicadores = calcularIndicadoresAtivo($ativo);
                                 ?>
                                 <tr>
                                     <td class="td-nome"><?php echo htmlspecialchars(strtoupper($ativo['nome'])); ?></td>
@@ -145,11 +146,11 @@ $rentabilidadeMensal = ($totalInvestido > 0)
                                             class="badge-tipo"><?php echo htmlspecialchars($ativo['tipo_fundo'] ?? '—'); ?></span>
                                     </td>
                                     <td><?php echo $ativo['quantidade']; ?></td>
-                                    <td>R$ <?php echo number_format($totalAtivo ?? $ativo['vPago'], 2, ',', '.'); ?></td>
-                                    <td class="valor-verde">R$ <?php echo number_format($rendMes, 2, ',', '.'); ?></td>
+                                    <td>R$ <?php echo number_format($indicadores['totalInvestido'], 2, ',', '.'); ?></td>
+                                    <td class="valor-verde">R$ <?php echo number_format($indicadores['rendimentoTotal'], 2, ',', '.'); ?></td>
                                     <!-- APLICA O $rendimentoPct DO ARQUIVO DE CÁLCULO -->
-                                    <td class="<?php echo $rendimentoPct <= 0 ? 'valor-vermelho' : 'valor-verde'; ?>">
-                                        <?php echo number_format($rendimentoPct, 2, ',', '.'); ?>%
+                                    <td class="<?php echo $indicadores['rendimentoPercentual'] <= 0 ? 'valor-vermelho' : 'valor-verde'; ?>">
+                                        <?php echo number_format($indicadores['rendimentoPercentual'], 2, ',', '.'); ?>%
                                     </td>
                                 </tr>
                             <?php endforeach; ?>
