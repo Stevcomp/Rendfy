@@ -7,6 +7,10 @@ Aplicação web em PHP e MySQL para organizar uma carteira de investimentos e ac
 - Cadastro e autenticação de contas com senha armazenada por hash.
 - Cadastro, edição, exclusão e filtro de ativos por categoria.
 - Busca de ativos por nome no Dashboard.
+- Modo de privacidade no Dashboard, com preferência salva por conta neste navegador.
+- Meta mensal de renda passiva salva localmente por ID interno da conta.
+- Ordenação da lista de ativos por nome, investimento, rendimento ou Dividend Yield, sem recarregar.
+- Participação percentual de cada ativo no total da carteira, com indicador visual na tela de detalhes.
 - Dashboard com indicadores da carteira e gráfico de distribuição entre FIIs e ações.
 - Exportação da carteira do usuário autenticado em CSV compatível com Excel.
 - Resumo de valor investido, proventos mensais informados e DY da carteira.

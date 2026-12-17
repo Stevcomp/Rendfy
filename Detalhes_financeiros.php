@@ -132,6 +132,7 @@ $rentabilidadeMensal = ($totalInvestido > 0)
                                 <th>Tipo</th>
                                 <th>Cotas</th>
                                 <th>Total Investido</th>
+                                <th>Participação</th>
                                 <th>Rendimento do mês</th>
                                 <th>DY</th>
                             </tr>
@@ -151,6 +152,13 @@ $rentabilidadeMensal = ($totalInvestido > 0)
                                     </td>
                                     <td><?php echo $ativo['quantidade']; ?></td>
                                     <td>R$ <?php echo number_format($indicadores['totalInvestido'], 2, ',', '.'); ?></td>
+                                    <?php $participacao = $totalInvestido > 0 ? ($indicadores['totalInvestido'] / $totalInvestido) * 100 : 0; ?>
+                                    <td>
+                                        <div class="participacao-ativo" aria-label="<?php echo number_format($participacao, 2, ',', '.'); ?> por cento da carteira">
+                                            <span><?php echo number_format($participacao, 2, ',', '.'); ?>%</span>
+                                            <span class="participacao-barra" aria-hidden="true"><span style="width: <?php echo min(100, max(0, $participacao)); ?>%"></span></span>
+                                        </div>
+                                    </td>
                                     <td class="<?php echo retornoEhNegativo($indicadores['rendimentoTotal']) ? 'valor-vermelho' : 'valor-verde'; ?>">R$ <?php echo number_format($indicadores['rendimentoTotal'], 2, ',', '.'); ?></td>
                                     <td class="<?php echo retornoEhNegativo($indicadores['rendimentoPercentual']) ? 'valor-vermelho' : 'valor-verde'; ?>">
                                         <?php echo number_format($indicadores['rendimentoPercentual'], 2, ',', '.'); ?>%
@@ -162,6 +170,7 @@ $rentabilidadeMensal = ($totalInvestido > 0)
                             <tr class="tr-total">
                                 <td colspan="4">TOTAL</td>
                                 <td>R$ <?php echo number_format($totalInvestido, 2, ',', '.'); ?></td>
+                                <td>100,00%</td>
                                 <td class="<?php echo retornoEhNegativo($totalRendimento) ? 'valor-vermelho' : 'valor-verde'; ?>">R$ <?php echo number_format($totalRendimento, 2, ',', '.'); ?></td>
                                 <td class="<?php echo retornoEhNegativo($rentabilidadeMensal) ? 'valor-vermelho' : 'valor-verde'; ?>">
                                     <?php echo number_format($rentabilidadeMensal, 2, ',', '.'); ?>%

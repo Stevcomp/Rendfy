@@ -103,7 +103,7 @@ $dyCarteira = $totalGeralInvestido > 0
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 
-<body class="page-style3">
+<body class="page-style3 privacy-loading" data-user-id="<?php echo $usuario_id; ?>">
 
     <header class="main-header">
         <div class="header-container">
@@ -111,9 +111,14 @@ $dyCarteira = $totalGeralInvestido > 0
                 <h1><span class="logo-mark" aria-hidden="true">R</span><span class="logo-name">Rendfy</span></h1>
                 <h2><?php echo $saudacao . ", " . htmlspecialchars($_SESSION['nome'], ENT_QUOTES, 'UTF-8'); ?>.</h2>
             </div>
+            <div class="dashboard-header-actions">
+            <button type="button" class="btn-privacidade" id="alternarPrivacidade" aria-pressed="false" aria-label="Ocultar valores financeiros">
+                <i class="fas fa-eye-slash" aria-hidden="true"></i><span>Ocultar valores</span>
+            </button>
             <a href="Perfil_cliente.php" class="btn-perfil">
                 <i class="fas fa-user-circle"></i> Meu Perfil
             </a>
+            </div>
         </div>
     </header>
 
@@ -186,6 +191,33 @@ $dyCarteira = $totalGeralInvestido > 0
             </article>
         </section>
 
+        <section class="meta-renda" id="metaRenda" aria-labelledby="tituloMetaRenda">
+            <div class="meta-renda-conteudo">
+                <div class="meta-renda-cabecalho">
+                    <div>
+                        <p class="meta-sobretitulo"><i class="fas fa-bullseye" aria-hidden="true"></i> Planejamento</p>
+                        <h2 id="tituloMetaRenda">Meta mensal de renda passiva</h2>
+                    </div>
+                    <div class="meta-acoes">
+                        <button type="button" id="editarMeta" class="btn-meta">Definir meta</button>
+                        <button type="button" id="removerMeta" class="btn-meta btn-meta-secundario" hidden>Remover</button>
+                    </div>
+                </div>
+                <div id="metaSemValor" class="meta-sem-valor">
+                    <p>Defina um objetivo mensal e acompanhe seu progresso com os proventos atuais.</p>
+                </div>
+                <div id="metaDetalhes" hidden>
+                    <div class="meta-valores"><strong id="resumoMeta"></strong><span id="porcentagemMeta"></span></div>
+                    <div class="meta-barra-fundo" role="progressbar" aria-label="Progresso da meta mensal de renda" aria-valuemin="0" aria-valuemax="100" id="barraMeta">
+                        <span id="progressoMeta" class="meta-barra-progresso"></span>
+                    </div>
+                    <p id="mensagemMeta" class="meta-mensagem" aria-live="polite"></p>
+                </div>
+                <p class="meta-nota">A meta é salva somente neste dispositivo.</p>
+                <p id="erroMeta" class="meta-erro" role="alert" hidden></p>
+            </div>
+        </section>
+
         <section class="dashboard-grafico" aria-labelledby="titulo-distribuicao">
             <h2 id="titulo-distribuicao"><i class="fas fa-chart-pie" aria-hidden="true"></i> Distribuição da carteira</h2>
             <?php if ($totalGeralInvestido > 0): ?>
@@ -211,15 +243,30 @@ $dyCarteira = $totalGeralInvestido > 0
             <p id="buscaSemResultado" class="busca-vazia" role="status" hidden>Nenhum ativo encontrado.</p>
         </div>
 
+        <div class="ordenacao-ativos">
+            <label for="ordenarAtivos"><i class="fas fa-sort" aria-hidden="true"></i> Ordenar por</label>
+            <select id="ordenarAtivos">
+                <option value="original">Mais recentes</option>
+                <option value="nome-asc">Nome: A a Z</option>
+                <option value="nome-desc">Nome: Z a A</option>
+                <option value="investido-desc">Maior valor investido</option>
+                <option value="investido-asc">Menor valor investido</option>
+                <option value="rendimento-desc">Maior rendimento mensal</option>
+                <option value="rendimento-asc">Menor rendimento mensal</option>
+                <option value="dy-desc">Maior Dividend Yield</option>
+                <option value="dy-asc">Menor Dividend Yield</option>
+            </select>
+        </div>
+
         <section class="inventario-container" id="listaAtivos">
             <?php if (!empty($estoque)): ?>
 
-                <?php foreach ($estoque as $ativo):
+                <?php foreach ($estoque as $indiceAtivo => $ativo):
                     // ── Sistema que calcula o DY para facilitar o mesmo calculo em outras páginas ──
                     $indicadores = calcularIndicadoresAtivo($ativo);
                     ?>
 
-                    <div class="ativo-linha-container" data-nome-ativo="<?php echo htmlspecialchars($ativo['nome'], ENT_QUOTES, 'UTF-8'); ?>">
+                    <div class="ativo-linha-container" data-ordem="<?php echo $indiceAtivo; ?>" data-nome-ativo="<?php echo htmlspecialchars($ativo['nome'], ENT_QUOTES, 'UTF-8'); ?>" data-investido="<?php echo htmlspecialchars((string) $indicadores['totalInvestido'], ENT_QUOTES, 'UTF-8'); ?>" data-rendimento="<?php echo htmlspecialchars((string) $indicadores['rendimentoTotal'], ENT_QUOTES, 'UTF-8'); ?>" data-dy="<?php echo htmlspecialchars((string) $indicadores['rendimentoPercentual'], ENT_QUOTES, 'UTF-8'); ?>">
 
                         <div class="box-esquerdo-info">
                             <div class="card-acoes">
@@ -327,21 +374,23 @@ $dyCarteira = $totalGeralInvestido > 0
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 <script>
     const dadosCarteira = <?php echo json_encode([$totalFii, $totalAcoes], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;
-    new Chart(document.getElementById('graficoCarteira'), {
+    const graficoCarteira = new Chart(document.getElementById('graficoCarteira'), {
         type: 'doughnut',
         data: { labels: ['FIIs', 'Ações'], datasets: [{ data: dadosCarteira, backgroundColor: ['#8ba8ff', '#43d9a3'], borderColor: '#121a2b', borderWidth: 3 }] },
         options: { responsive: true, maintainAspectRatio: false, plugins: {
             legend: { position: 'bottom', labels: { color: '#edf2fc', padding: 18 } },
-            tooltip: { callbacks: { label: (context) => `${context.label}: R$ ${context.parsed.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}` } }
+            tooltip: { callbacks: { label: (context) => document.body.classList.contains('privacy-hidden') ? `${context.label}: R$ ••••••` : `${context.label}: R$ ${context.parsed.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}` } }
         } }
     });
 </script>
 <?php endif; ?>
 <script>
     const campoBusca = document.getElementById('buscaAtivos');
-    const linhasAtivos = [...document.querySelectorAll('.ativo-linha-container[data-nome-ativo]')];
+    const seletorOrdenacao = document.getElementById('ordenarAtivos');
+    const listaAtivos = document.getElementById('listaAtivos');
+    let linhasAtivos = [...document.querySelectorAll('.ativo-linha-container[data-nome-ativo]')];
     const avisoBusca = document.getElementById('buscaSemResultado');
-    campoBusca.addEventListener('input', () => {
+    function aplicarBusca() {
         const termo = campoBusca.value.trim().toLocaleLowerCase('pt-BR');
         let encontrados = 0;
         linhasAtivos.forEach((linha) => {
@@ -350,6 +399,117 @@ $dyCarteira = $totalGeralInvestido > 0
             encontrados += corresponde ? 1 : 0;
         });
         avisoBusca.hidden = termo === '' || encontrados > 0;
+    }
+    campoBusca.addEventListener('input', aplicarBusca);
+
+    seletorOrdenacao.addEventListener('change', () => {
+        const [campo, direcao] = seletorOrdenacao.value.split('-');
+        const multiplicador = direcao === 'desc' ? -1 : 1;
+        linhasAtivos.sort((a, b) => {
+            if (campo === 'original') return Number(a.dataset.ordem) - Number(b.dataset.ordem);
+            if (campo === 'nome') return a.dataset.nomeAtivo.localeCompare(b.dataset.nomeAtivo, 'pt-BR', { sensitivity: 'base' }) * multiplicador;
+            const chave = campo === 'investido' ? 'investido' : campo === 'rendimento' ? 'rendimento' : 'dy';
+            return (Number(a.dataset[chave]) - Number(b.dataset[chave])) * multiplicador;
+        });
+        linhasAtivos.forEach((linha) => listaAtivos.appendChild(linha));
+        aplicarBusca();
+    });
+
+    const usuarioId = document.body.dataset.userId;
+    const chavePrivacidade = `rendfy:privacidade:${usuarioId}`;
+    const chaveMeta = `rendfy:meta-mensal:${usuarioId}`;
+    const botaoPrivacidade = document.getElementById('alternarPrivacidade');
+    const iconePrivacidade = botaoPrivacidade.querySelector('i');
+    const textoPrivacidade = botaoPrivacidade.querySelector('span');
+    const formatarReais = (valor) => Number(valor).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    function atualizarPrivacidade(ocultar) {
+        document.body.classList.toggle('privacy-hidden', ocultar);
+        document.body.classList.remove('privacy-loading');
+        botaoPrivacidade.setAttribute('aria-pressed', String(ocultar));
+        botaoPrivacidade.setAttribute('aria-label', ocultar ? 'Revelar valores financeiros' : 'Ocultar valores financeiros');
+        iconePrivacidade.className = ocultar ? 'fas fa-eye' : 'fas fa-eye-slash';
+        textoPrivacidade.textContent = ocultar ? 'Revelar valores' : 'Ocultar valores';
+        try { localStorage.setItem(chavePrivacidade, ocultar ? '1' : '0'); } catch (erro) { /* Preferência indisponível neste navegador. */ }
+        const valoresFinanceiros = document.querySelectorAll('.dashboard-card strong, .grafico-alternativa, .rendimento-dados-grid .valor-destaque, .rendimento-dados-grid .valor-sub, .valor-total-destaque, #resumoMeta, #porcentagemMeta, #mensagemMeta');
+        valoresFinanceiros.forEach((elemento) => {
+            if (!elemento.dataset.valorOriginal) elemento.dataset.valorOriginal = elemento.textContent;
+            elemento.textContent = ocultar ? 'R$ ••••••' : elemento.dataset.valorOriginal;
+        });
+        const barraMeta = document.getElementById('barraMeta');
+        const progressoMeta = document.getElementById('progressoMeta');
+        barraMeta.setAttribute('aria-valuenow', ocultar ? '0' : (barraMeta.dataset.progressoReal || '0'));
+        progressoMeta.style.width = ocultar ? '0%' : (barraMeta.dataset.progressoVisual || '0%');
+        if (typeof graficoCarteira !== 'undefined') graficoCarteira.update();
+    }
+    let privacidadeInicial = true;
+    try { privacidadeInicial = localStorage.getItem(chavePrivacidade) === '1'; } catch (erro) { /* Mantém os valores visíveis se o navegador bloquear armazenamento. */ }
+    atualizarPrivacidade(privacidadeInicial);
+    botaoPrivacidade.addEventListener('click', () => atualizarPrivacidade(!document.body.classList.contains('privacy-hidden')));
+
+    const rendimentoMensalAtual = <?php echo json_encode($totalProventosMensais); ?>;
+    const metaSemValor = document.getElementById('metaSemValor');
+    const metaDetalhes = document.getElementById('metaDetalhes');
+    const botaoEditarMeta = document.getElementById('editarMeta');
+    const botaoRemoverMeta = document.getElementById('removerMeta');
+    const erroMeta = document.getElementById('erroMeta');
+    function mostrarMeta(meta) {
+        const possuiMeta = Number.isFinite(meta) && meta > 0;
+        metaSemValor.hidden = possuiMeta;
+        metaDetalhes.hidden = !possuiMeta;
+        botaoRemoverMeta.hidden = !possuiMeta;
+        botaoEditarMeta.textContent = possuiMeta ? 'Editar meta' : 'Definir meta';
+        if (!possuiMeta) {
+            document.getElementById('metaRenda').classList.remove('meta-alcancada');
+            document.getElementById('progressoMeta').style.width = '0%';
+            document.getElementById('barraMeta').setAttribute('aria-valuenow', '0');
+            return;
+        }
+        const progressoReal = Math.max(0, (rendimentoMensalAtual / meta) * 100);
+        const progressoVisual = Math.min(100, progressoReal);
+        document.getElementById('resumoMeta').textContent = `R$ ${formatarReais(rendimentoMensalAtual)} de R$ ${formatarReais(meta)}`;
+        document.getElementById('porcentagemMeta').textContent = `${formatarReais(progressoReal)}% concluído`;
+        document.getElementById('progressoMeta').style.width = `${progressoVisual}%`;
+        document.getElementById('barraMeta').setAttribute('aria-valuenow', String(Math.round(progressoVisual)));
+        document.getElementById('barraMeta').dataset.progressoReal = String(Math.round(progressoVisual));
+        document.getElementById('barraMeta').dataset.progressoVisual = `${progressoVisual}%`;
+        document.getElementById('mensagemMeta').textContent = progressoReal >= 100 ? 'Meta alcançada! Parabéns pelo resultado deste mês.' : `Faltam R$ ${formatarReais(meta - rendimentoMensalAtual)} para atingir sua meta.`;
+        document.getElementById('metaRenda').classList.toggle('meta-alcancada', progressoReal >= 100);
+        ['resumoMeta', 'porcentagemMeta', 'mensagemMeta'].forEach((id) => {
+            const elemento = document.getElementById(id);
+            elemento.dataset.valorOriginal = elemento.textContent;
+            if (document.body.classList.contains('privacy-hidden')) elemento.textContent = 'R$ ••••••';
+        });
+    }
+    let metaMensal = null;
+    try {
+        const metaSalva = localStorage.getItem(chaveMeta);
+        if (metaSalva !== null) {
+            const valor = Number(metaSalva);
+            if (Number.isFinite(valor) && valor > 0) metaMensal = valor;
+            else localStorage.removeItem(chaveMeta);
+        }
+    } catch (erro) { /* Meta permanece disponível durante esta sessão. */ }
+    mostrarMeta(metaMensal);
+    botaoEditarMeta.addEventListener('click', () => {
+        const entrada = window.prompt('Qual é sua meta mensal de renda passiva (R$)?', metaMensal ?? '');
+        if (entrada === null) return;
+        const normalizada = entrada.trim().replace(/\s/g, '').replace(/\./g, '').replace(',', '.');
+        const valor = Number(normalizada);
+        if (normalizada === '' || !Number.isFinite(valor) || valor <= 0) {
+            erroMeta.textContent = 'Informe um valor válido maior que zero.';
+            erroMeta.hidden = false;
+            return;
+        }
+        erroMeta.hidden = true;
+        metaMensal = valor;
+        try { localStorage.setItem(chaveMeta, String(valor)); } catch (erro) { /* A meta continua ativa nesta sessão. */ }
+        mostrarMeta(metaMensal);
+    });
+    botaoRemoverMeta.addEventListener('click', () => {
+        try { localStorage.removeItem(chaveMeta); } catch (erro) { /* Atualiza a tela mesmo sem armazenamento. */ }
+        metaMensal = null;
+        erroMeta.hidden = true;
+        mostrarMeta(metaMensal);
     });
 </script>
 </body>
