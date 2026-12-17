@@ -23,9 +23,10 @@ $semRendimento = calcularIndicadoresAtivo([
     'vPago' => 1000,
     'vRecebido' => 0,
 ]);
-verificar(retornoEhNegativo($semRendimento['rendimentoPercentual']), 'DY igual a zero recebe status negativo');
-verificar(!retornoEhNegativo(0.01), 'DY positivo abaixo de 1% permanece positivo');
-verificar(retornoEhNegativo(-0.01), 'DY negativo recebe status negativo');
+verificar(retornoInadequado($semRendimento['rendimentoPercentual']), 'DY igual a zero recebe status inadequado');
+verificar(retornoInadequado(1.0), 'DY igual a 1% recebe status inadequado');
+verificar(!retornoInadequado(1.01), 'DY acima de 1% recebe status adequado');
+verificar(retornoInadequado(-0.01), 'DY negativo recebe status inadequado');
 
 $semBase = calcularIndicadoresAtivo([
     'quantidade' => 1,
