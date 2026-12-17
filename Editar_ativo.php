@@ -1,6 +1,7 @@
 <?php
 // Inicia ou retoma a sessão ativa do usuário no servidor
-session_start();
+require_once __DIR__ . '/backend/security/sessao.php';
+iniciarSessaoSegura();
 require_once __DIR__ . '/backend/security/csrf.php';
 
 // Bloqueia o acesso se o usuário não estiver autenticado e redireciona para o login
@@ -52,9 +53,10 @@ $tipos_fundo = ['Papel', 'Tijolo', 'FOF', 'Agro', 'Híbrido', 'Desenvolvimento',
                 <h1>Rendfy 💹</h1>
                 <p>Bem-vindo, <strong><?php echo htmlspecialchars($_SESSION['nome']); ?></strong></p>
             </div>
-            <a href="backend/Logout_cliente.php" class="btn-logout">
-                <i class="fas fa-sign-out-alt"></i> Sair
-            </a>
+            <form action="backend/Logout_cliente.php" method="POST" class="form-logout">
+                <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(tokenCsrf(), ENT_QUOTES, 'UTF-8'); ?>">
+                <button type="submit" class="btn-logout"><i class="fas fa-sign-out-alt"></i> Sair</button>
+            </form>
         </div>
     </header>
 

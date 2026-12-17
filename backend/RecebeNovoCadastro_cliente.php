@@ -1,6 +1,7 @@
 <?php
 // Inicia ou retoma a sessão ativa do usuário no servidor
-session_start();
+require_once __DIR__ . '/security/sessao.php';
+iniciarSessaoSegura();
 require_once __DIR__ . '/security/csrf.php';
 
 // Importa as operações do banco de dados (que agora também trazem a conexão embutida)
@@ -63,6 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         // Captura falhas de comunicação ou restrições geradas pelo banco de dados
     } catch (PDOException $e) {
+        error_log('[Rendfy] Falha ao cadastrar conta: ' . $e->getMessage());
         header("Location: ../CriarCadastro_cliente.php?erro=banco");
         exit;
     }

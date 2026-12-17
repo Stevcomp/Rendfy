@@ -1,6 +1,7 @@
 <?php
 // Inicia ou retoma a sessão ativa do usuário no servidor
-session_start();
+require_once __DIR__ . '/security/sessao.php';
+iniciarSessaoSegura();
 require_once __DIR__ . '/security/csrf.php';
 
 // Bloqueia o acesso se o usuário não estiver autenticado e redireciona para o login

@@ -1,6 +1,7 @@
 <?php
 // Inicia ou retoma a sessão ativa do usuário no servidor
-session_start();
+require_once __DIR__ . '/security/sessao.php';
+iniciarSessaoSegura();
 require_once __DIR__ . '/security/csrf.php';
 
 // Importa as operações do banco de dados (que agora também trazem a conexão embutida)
@@ -14,9 +15,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     // Aplica uma expressão regular para filtrar e manter estritamente números no CPF digitado
-    $cpf = preg_replace('/[^0-9]/', '', $_POST['cpf'] ?? '');
+    $cpf = isset($_POST['cpf']) && is_string($_POST['cpf']) ? preg_replace('/\D/', '', $_POST['cpf']) : '';
     // Captura o texto puro da senha fornecida na tentativa de login
-    $senha = $_POST['senha'] ?? '';
+    $senha = isset($_POST['senha']) && is_string($_POST['senha']) ? $_POST['senha'] : '';
 
     // Valida se as credenciais obrigatórias de identificação não foram enviadas em branco
     if (empty($cpf) || empty($senha)) {

@@ -22,6 +22,14 @@ body.page-style3 .card-acoes button.btn-excluir {
     border: 0;
     background: transparent;
 }
+body.page-style6 .form-logout { margin: 0; }
+body.page-style6 .btn-logout {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+}
 
 /* ===== Tela 1 ===== */
 body.page-style1, body.page-style1 *{

@@ -1,6 +1,7 @@
 <?php
 // Sai da conta do usuário logado
-session_start();
+require_once __DIR__ . '/security/sessao.php';
+iniciarSessaoSegura();
 require_once __DIR__ . '/security/csrf.php';
 if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !validarTokenCsrf($_POST['csrf_token'] ?? null)) {
     http_response_code(403);

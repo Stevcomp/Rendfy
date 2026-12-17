@@ -16,17 +16,9 @@
     <!-- Inclui o cabeçalho reutilizável do sistema -->
 
     <?php
-    // Verifica erro de cadastro duplicado via parâmetro da URL
-    if (isset($_GET['erro']) && $_GET['erro'] === 'cpf_contato_existente') {
-        echo "
-        <script>
-            // Exibe alerta e redireciona para a tela inicial
-            alert('Esta conta já está cadastrada');
-            window.location.href = 'Index.php';
-        </script>
-        ";
-    }
-    ?>
+    if (($_GET['erro'] ?? '') === 'cpf_contato_existente'): ?>
+        <p class="feedback-erro" role="alert">Este CPF ou e-mail já está cadastrado.</p>
+    <?php endif; ?>
 
     <div class="container">
 
