@@ -51,7 +51,7 @@ $rentabilidadeMensal = ($totalInvestido > 0)
     <header class="main-header">
         <div class="header-container">
             <div class="logo-area">
-                <h1>Rendfy 💹</h1>
+                <h1><span class="logo-mark" aria-hidden="true">R</span><span class="logo-name">Rendfy</span></h1>
                 <h2>Detalhes Financeiros</h2>
             </div>
             <a href="Dashboard.php" class="btn-voltar">

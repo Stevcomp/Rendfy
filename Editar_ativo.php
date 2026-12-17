@@ -50,7 +50,7 @@ $tipos_fundo = ['Papel', 'Tijolo', 'FOF', 'Agro', 'Híbrido', 'Desenvolvimento',
     <header class="main-header">
         <div class="header-container">
             <div class="logo-area">
-                <h1>Rendfy 💹</h1>
+                <h1><span class="logo-mark" aria-hidden="true">R</span><span class="logo-name">Rendfy</span></h1>
                 <p>Bem-vindo, <strong><?php echo htmlspecialchars($_SESSION['nome']); ?></strong></p>
             </div>
             <form action="backend/Logout_cliente.php" method="POST" class="form-logout">

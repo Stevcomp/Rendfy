@@ -1470,3 +1470,42 @@ body.page-style7 .tabela-ativos tbody tr:hover td {
 body.page-style7 .bloco-card:hover {
     border-color: rgba(139, 168, 255, .48);
 }
+
+body[class*="page-style"] .main-header .logo-area h1 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 750;
+}
+
+body[class*="page-style"] .logo-mark {
+    display: inline-grid;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    place-items: center;
+    border: 1px solid rgba(139, 168, 255, .32);
+    border-radius: 10px;
+    background: rgba(139, 168, 255, .12);
+    color: var(--rf-accent);
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0;
+}
+
+body.page-style3 .form-cadastro input,
+body.page-style3 .form-cadastro select {
+    background-color: #19263c;
+    border-color: #34445f;
+    color: var(--rf-text);
+}
+
+body.page-style3 .form-cadastro input::placeholder {
+    color: #9aa8bf;
+}
+
+body.page-style3 .form-cadastro input:focus,
+body.page-style3 .form-cadastro select:focus {
+    border-color: var(--rf-accent);
+    box-shadow: 0 0 0 3px rgba(139, 168, 255, .12);
+}
