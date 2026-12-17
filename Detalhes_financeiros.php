@@ -63,13 +63,13 @@ $rentabilidadeMensal = ($totalInvestido > 0)
 
         <div class="card-rentabilidade">
             <p class="rentabilidade-label">Rentabilidade do Mês</p>
-            <p class="rentabilidade-valor <?php echo $rentabilidadeMensal <= 0 ? 'negativo' : 'positivo'; ?>">
+            <p class="rentabilidade-valor <?php echo retornoEhNegativo($rentabilidadeMensal) ? 'negativo' : 'positivo'; ?>">
                 <?php echo number_format($rentabilidadeMensal, 2, ',', '.'); ?>%
             </p>
             <p class="rentabilidade-frase">
                 <?php if (empty($ativos)): ?>
                     Nenhum ativo cadastrado ainda.
-                <?php elseif ($rentabilidadeMensal > 0): ?>
+                <?php elseif (!retornoEhNegativo($rentabilidadeMensal)): ?>
                     🎉 Este mês seus ativos renderam
                     <strong><?php echo number_format($rentabilidadeMensal, 2, ',', '.'); ?>%</strong>!!
                 <?php else: ?>
@@ -128,7 +128,7 @@ $rentabilidadeMensal = ($totalInvestido > 0)
                                 <th>Tipo</th>
                                 <th>Cotas</th>
                                 <th>Total Investido</th>
-                                <th>Rend. do Mês</th>
+                                <th>Rendimento do mês</th>
                                 <th>DY</th>
                             </tr>
                         </thead>
@@ -147,9 +147,8 @@ $rentabilidadeMensal = ($totalInvestido > 0)
                                     </td>
                                     <td><?php echo $ativo['quantidade']; ?></td>
                                     <td>R$ <?php echo number_format($indicadores['totalInvestido'], 2, ',', '.'); ?></td>
-                                    <td class="valor-verde">R$ <?php echo number_format($indicadores['rendimentoTotal'], 2, ',', '.'); ?></td>
-                                    <!-- APLICA O $rendimentoPct DO ARQUIVO DE CÁLCULO -->
-                                    <td class="<?php echo $indicadores['rendimentoPercentual'] <= 0 ? 'valor-vermelho' : 'valor-verde'; ?>">
+                                    <td class="<?php echo retornoEhNegativo($indicadores['rendimentoTotal']) ? 'valor-vermelho' : 'valor-verde'; ?>">R$ <?php echo number_format($indicadores['rendimentoTotal'], 2, ',', '.'); ?></td>
+                                    <td class="<?php echo retornoEhNegativo($indicadores['rendimentoPercentual']) ? 'valor-vermelho' : 'valor-verde'; ?>">
                                         <?php echo number_format($indicadores['rendimentoPercentual'], 2, ',', '.'); ?>%
                                     </td>
                                 </tr>
@@ -159,8 +158,8 @@ $rentabilidadeMensal = ($totalInvestido > 0)
                             <tr class="tr-total">
                                 <td colspan="4">TOTAL</td>
                                 <td>R$ <?php echo number_format($totalInvestido, 2, ',', '.'); ?></td>
-                                <td class="valor-verde">R$ <?php echo number_format($totalRendimento, 2, ',', '.'); ?></td>
-                                <td class="<?php echo $rentabilidadeMensal <= 0 ? 'valor-vermelho' : 'valor-verde'; ?>">
+                                <td class="<?php echo retornoEhNegativo($totalRendimento) ? 'valor-vermelho' : 'valor-verde'; ?>">R$ <?php echo number_format($totalRendimento, 2, ',', '.'); ?></td>
+                                <td class="<?php echo retornoEhNegativo($rentabilidadeMensal) ? 'valor-vermelho' : 'valor-verde'; ?>">
                                     <?php echo number_format($rentabilidadeMensal, 2, ',', '.'); ?>%
                                 </td>
                             </tr>

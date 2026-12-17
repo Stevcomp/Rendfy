@@ -23,3 +23,8 @@ function calcularIndicadoresAtivo(array $ativo): array
     ];
 }
 
+function retornoEhNegativo(float $rendimentoPercentual): bool
+{
+    return $rendimentoPercentual <= 0;
+}
+

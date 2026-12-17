@@ -100,12 +100,12 @@ $tipos_fundo = ['Papel', 'Tijolo', 'FOF', 'Agro', 'Híbrido', 'Desenvolvimento',
 
                 <div>
                     <label>Valor Total Investido (R$)</label>
-                    <input type="number" step="any" name="vPago" value="<?php echo $ativo['vPago']; ?>" required>
+                    <input type="number" min="0.0001" step="0.0001" name="vPago" value="<?php echo $ativo['vPago']; ?>" required>
                 </div>
 
                 <div>
-                    <label>R/C deste mês (R$)</label>
-                    <input type="number" step="any" name="vRecebido" value="<?php echo $ativo['vRecebido']; ?>"
+                    <label>Dividendo por cota ou ação neste mês (R$)</label>
+                    <input type="number" step="0.0001" name="vRecebido" value="<?php echo $ativo['vRecebido']; ?>"
                         required>
                 </div>
 

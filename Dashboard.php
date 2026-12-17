@@ -78,7 +78,7 @@ foreach ($todosAtivos as $item) {
     // Calcula a porcentagem real sobre o valor investido
     $rendimentoPorcentagem = $indicadores['rendimentoPercentual'];
     
-    if ($rendimentoPorcentagem <= 0) {
+    if (retornoEhNegativo($rendimentoPorcentagem)) {
         $ativosInadequados++;
     }
 }
@@ -146,10 +146,10 @@ foreach ($todosAtivos as $item) {
                     <input type="number" name="quantidade" placeholder="Quantidade" min="1" required>
                 </div>
                 <div class="input-grupo">
-                    <input type="number" step="any" name="vPago" placeholder="V/T Investido" required>
+                    <input type="number" min="0.0001" step="0.0001" name="vPago" placeholder="Total investido (R$)" aria-label="Total investido em reais" required>
                 </div>
                 <div class="input-grupo">
-                    <input type="number" step="any" name="vRecebido" placeholder="R/C Deste mês" required>
+                    <input type="number" step="0.0001" name="vRecebido" placeholder="Dividendo por cota neste mês (R$)" aria-label="Dividendo por cota neste mês em reais" required>
                 </div>
                 <button type="submit" class="btn-submit"><i class="fas fa-save"></i> Salvar</button>
             </form>
@@ -195,7 +195,7 @@ foreach ($todosAtivos as $item) {
                                 <h4 class="produto-nome"><?php echo htmlspecialchars($ativo['nome']); ?></h4>
 
                                 <div class="produto-status">
-                                    <?php if ($indicadores['rendimentoPercentual'] <= 0): ?>
+                                    <?php if (retornoEhNegativo($indicadores['rendimentoPercentual'])): ?>
                                         <span class="status-badge badge-critico">Inadequado</span>
                                     <?php else: ?>
                                         <span class="status-badge badge-adequado">Adequado</span>
@@ -226,7 +226,7 @@ foreach ($todosAtivos as $item) {
 
                                 <div class="rendimento-item-box">
                                     <span class="rendimento-label">Rendimento Recebido</span>
-                                    <span class="valor-destaque valor-verde">R$
+                                    <span class="valor-destaque <?php echo retornoEhNegativo($indicadores['rendimentoTotal']) ? 'valor-vermelho' : 'valor-verde'; ?>">R$
                                         <?php echo number_format($indicadores['rendimentoTotal'], 2, ',', '.'); ?></span>
                                     <small class="valor-sub">R$
                                         <?php echo number_format($indicadores['rendimentoPorCota'], 2, ',', '.'); ?>/cota</small>
@@ -235,7 +235,7 @@ foreach ($todosAtivos as $item) {
                                 <div class="rendimento-item-box">
                                     <span class="rendimento-label">Dividend Yield</span>
                                     <span
-                                        class="valor-destaque <?php echo ($indicadores['rendimentoPercentual'] <= 0) ? 'valor-vermelho' : 'valor-verde'; ?>">
+                                        class="valor-destaque <?php echo retornoEhNegativo($indicadores['rendimentoPercentual']) ? 'valor-vermelho' : 'valor-verde'; ?>">
                                         <?php echo number_format($indicadores['rendimentoPercentual'], 2, ',', '.') . '%'; ?>
                                     </span>
                                     <small class="valor-sub">Rendimento Mensal</small>

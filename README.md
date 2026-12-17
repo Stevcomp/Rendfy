@@ -63,6 +63,14 @@ Rendfy/
 - As ações de criação, edição e exclusão validam os dados no servidor e usam tokens CSRF.
 - A conexão PDO usa prepared statements nativos e mensagens genéricas para falhas de conexão.
 
+## Testes
+
+Execute os testes das regras financeiras e validações com o PHP CLI:
+
+```bash
+php tests/run.php
+```
+
 ## Limitações conhecidas
 
 - O histórico mensal de proventos ainda não é armazenado; projeções e gráficos históricos dependem dessa evolução do banco.
