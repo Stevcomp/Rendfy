@@ -1,0 +1,97 @@
+/* Camada visual exclusiva da demonstração, sobre os estilos originais do Rendfy. */
+.demo-app [hidden] { display: none !important; }
+.demo-app .header-container { gap: 18px; }
+.header-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 9px; }
+.demo-badge { display: inline-flex; align-items: center; gap: 7px; padding: 7px 11px; border: 1px solid rgba(139,168,255,.28); border-radius: 999px; background: rgba(139,168,255,.09); color: #c5d3ff; font-size: 11px; font-weight: 600; }
+.demo-app .btn-privacidade, .demo-app .btn-reset { min-height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 12px; border: 1px solid var(--rf-border); border-radius: 9px; background: var(--rf-raised); color: var(--rf-text); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+.demo-app .btn-privacidade:hover, .demo-app .btn-reset:hover { border-color: var(--rf-accent); background: #202d46; }
+.demo-content { display: grid; gap: 24px; padding-top: 28px; padding-bottom: 120px; }
+.demo-view { display: grid; gap: 20px; }
+.demo-view[hidden] { display: none !important; }
+.view-heading, .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.view-heading h2, .assets-heading h2 { margin: 0; font-size: clamp(22px, 3vw, 28px); letter-spacing: -.035em; }
+.eyebrow { margin: 0 0 3px; color: var(--rf-accent); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.demo-app .dashboard-resumo { margin: 0; }
+.demo-app .dashboard-grafico { margin: 0; }
+.demo-app .section-heading h2 { margin: 0; font-size: 18px; }
+.muted-caption, .result-count { color: var(--rf-muted); font-size: 12px; }
+.chart-layout { display: grid; grid-template-columns: minmax(220px, 330px) minmax(0, 1fr); align-items: center; gap: 28px; max-width: 680px; margin: 0 auto; }
+.demo-app .grafico-carteira { width: 100%; height: 235px; }
+.chart-legend { display: grid; gap: 12px; min-width: 0; }
+.chart-legend-item { display: flex; align-items: center; gap: 9px; color: var(--rf-muted); font-size: 13px; }
+.legend-dot { width: 10px; height: 10px; flex: 0 0 10px; border-radius: 50%; }
+.chart-legend-item strong { margin-left: auto; color: var(--rf-text); font-variant-numeric: tabular-nums; }
+.demo-app .asset-section { display: grid; gap: 14px; }
+.demo-app .nav-filtros-abaixo { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.demo-app .nav-filtros-abaixo .btn-filtro { min-height: 38px; padding: 7px 16px; color: var(--rf-muted); cursor: pointer; }
+.demo-app .nav-filtros-abaixo .btn-filtro.ativo { color: #0b1020; }
+.demo-app .controles-ativos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.demo-app .busca-ativos, .demo-app .ordenacao-ativos { width: 100%; margin-bottom: 0; }
+.demo-app .busca-ativos input, .demo-app .ordenacao-ativos select { min-height: 44px; }
+.demo-app .inventario-container { display: grid; gap: 12px; }
+.demo-app .ativo-linha-container { min-width: 0; }
+body.page-style3.demo-app .box-esquerdo-info { padding-right: 88px; }
+body.page-style3.demo-app .card-acoes { top: 14px; right: 14px; transform: none; display: flex; align-items: center; gap: 4px; }
+.demo-app .btn-acao-edicao { width: 34px; height: 34px; display: inline-grid; place-items: center; border: 1px solid transparent; border-radius: 8px; background: transparent; cursor: pointer; }
+.demo-app .btn-acao-edicao:hover { border-color: var(--rf-border); background: rgba(255,255,255,.06); }
+.demo-app .btn-delete { color: var(--rf-negative); }
+.demo-app .status-badge { display: inline-block; border-radius: 99px; padding: 3px 9px; font-size: 10px; font-weight: 700; }
+.demo-app .badge-critico { color: var(--rf-negative); background: rgba(255,119,133,.11); }
+.demo-app .badge-adequado { color: var(--rf-positive); background: rgba(67,217,163,.1); }
+.demo-app .meta-renda { margin: 0; }
+.demo-app .meta-renda h2 { margin: 2px 0 0; font-size: 18px; }
+.goal-values { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 20px 0 10px; }
+.goal-values strong { font-size: clamp(18px, 3vw, 24px); }
+.goal-values span { color: var(--rf-accent); font-weight: 700; }
+.goal-progress { height: 10px; overflow: hidden; border-radius: 99px; background: #0b1220; }
+.goal-progress > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg,#8ba8ff,#43d9a3); transition: width .6s ease; }
+.goal-reached { border-color: var(--rf-positive) !important; box-shadow: 0 0 0 1px rgba(67,217,163,.14); }
+.goal-message { margin: 9px 0 0; color: var(--rf-muted); }
+.goal-reached .goal-message { color: var(--rf-positive); font-weight: 700; }
+.demo-app .meta-nota { margin: 12px 0 0; color: var(--rf-muted); font-size: 11px; }
+.demo-app .meta-nota:empty { display: none; }
+.demo-app .details-view { gap: 22px; }
+.demo-app .details-view .card-rentabilidade { width: 100%; }
+.demo-app .blocos-resumo { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.demo-app .participacao-ativo { display: grid; grid-template-columns: 62px minmax(54px,90px); align-items: center; gap: 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.demo-app .participacao-barra { height: 5px; overflow: hidden; border-radius: 99px; background: #0d1525; }
+.demo-app .participacao-barra > span { display: block; height: 100%; border-radius: inherit; background: var(--rf-accent); }
+.demo-app .tabela-container { min-width: 0; }
+.demo-app .tabela-wrapper { overscroll-behavior-inline: contain; }
+.demo-app .tabela-ativos { min-width: 850px; }
+.mobile-table-hint { display: none; margin: 10px 0 0; color: var(--rf-muted); font-size: 11px; }
+.demo-app .btn-exportar { color: var(--rf-text); cursor: pointer; }
+.demo-app .rodape-status { position: static; margin-top: -20px; padding: 15px 24px; }
+.demo-app .status-container { gap: 12px; }
+.demo-app .btn-ver-detalhes { padding: 7px 11px; border: 1px solid var(--rf-border); border-radius: 8px; background: var(--rf-raised); color: var(--rf-text); font: inherit; font-size: 13px; cursor: pointer; }
+.demo-app .btn-ver-detalhes:hover { border-color: var(--rf-accent); background: #202d46; opacity: 1; }
+.demo-app .asset-dialog { width: min(100% - 28px, 520px); max-height: min(90vh, 780px); overflow: auto; padding: 24px; border: 1px solid var(--rf-border); border-radius: 18px; background: var(--rf-surface); color: var(--rf-text); box-shadow: 0 24px 80px rgba(0,0,0,.55); }
+.demo-app .asset-dialog::backdrop { background: rgba(3,8,18,.76); backdrop-filter: blur(3px); }
+.asset-dialog form { display: grid; gap: 9px; }
+.dialog-heading { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 8px; }
+.dialog-heading h2 { margin: 0; font-size: 22px; }
+.asset-dialog label { margin-top: 5px; color: var(--rf-muted); font-size: 12px; font-weight: 600; }
+.asset-dialog input, .asset-dialog select { width: 100%; padding: 0 12px; }
+.form-two-columns { display: grid; grid-template-columns: .8fr 1.2fr; gap: 12px; }
+.form-two-columns > div { display: grid; gap: 8px; }
+.dialog-close { width: 38px; height: 38px; border: 1px solid var(--rf-border); border-radius: 9px; background: var(--rf-raised); color: var(--rf-text); cursor: pointer; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 12px; }
+.dialog-actions button { min-height: 42px; padding: 0 14px; border-radius: 9px; font: inherit; font-size: 13px; cursor: pointer; }
+.dialog-actions .btn-cancelar { border: 1px solid var(--rf-border); background: var(--rf-raised); color: var(--rf-text); }
+.dialog-actions .btn-submit { border: 0; }
+.form-error { margin: 0; color: var(--rf-negative); font-size: 12px; }
+.toast-message { position: fixed; z-index: 1200; right: 20px; bottom: 20px; max-width: min(360px, calc(100vw - 40px)); padding: 12px 16px; transform: translateY(18px); opacity: 0; pointer-events: none; border: 1px solid rgba(67,217,163,.35); border-radius: 10px; background: var(--rf-surface); color: var(--rf-text); box-shadow: 0 12px 32px rgba(0,0,0,.35); transition: opacity .2s, transform .2s; }
+.toast-message.visible { transform: translateY(0); opacity: 1; }
+.financial-value.is-private { color: transparent !important; text-shadow: 0 0 8px rgba(237,242,252,.65); user-select: none; }
+.privacy-active .financial-value.is-private { font-size: 0 !important; }
+.privacy-active .financial-value.is-private::after { content: "R$ ••••••"; color: var(--rf-text); font-size: clamp(15px, 1.8vw, 20px); text-shadow: none; }
+.privacy-active .meta-private { filter: blur(7px); user-select: none; }
+.privacy-active .chart-layout canvas { filter: blur(8px); }
+.privacy-active .privacy-sensitive { color: transparent !important; text-shadow: 0 0 8px rgba(237,242,252,.65); user-select: none; }
+.privacy-active .portfolio-table-values { filter: blur(7px); user-select: none; }
+.toast-message[hidden] { display: block; }
+.demo-app :focus-visible { outline: 3px solid rgba(139,168,255,.8); outline-offset: 3px; }
+@media (max-width: 900px) { .demo-app .blocos-resumo { grid-template-columns: 1fr; } }
+@media (max-width: 768px) { .header-actions { width: 100%; justify-content: flex-start; } .demo-app .main-header .header-container { align-items: flex-start; } .demo-app .ativo-linha-container { flex-direction: column; } .chart-layout { grid-template-columns: minmax(180px,260px) 1fr; gap: 15px; } }
+@media (max-width: 640px) { .demo-content { padding-top: 20px; padding-bottom: 20px; } .demo-app .dashboard-resumo { grid-template-columns: repeat(2,minmax(0,1fr)); } .demo-app .dashboard-card { padding: 14px; } .demo-app .dashboard-card strong { font-size: 17px; } .demo-app .controles-ativos { grid-template-columns: 1fr; gap: 12px; } .demo-app .nav-filtros-abaixo { gap: 6px; } .demo-app .nav-filtros-abaixo .btn-filtro { flex: 1; padding-inline: 10px; } .view-heading { align-items: flex-start; } .view-heading > .btn-submit, .view-heading > .btn-voltar { flex: 0 0 auto; padding-inline: 12px; } .view-heading > .btn-submit { font-size: 0; } .view-heading > .btn-submit i { font-size: 15px; } .demo-app .rodape-status { position: static; margin: 0; padding: 16px; } .demo-app .status-container { flex-direction: column; text-align: center; } .chart-layout { grid-template-columns: 1fr; gap: 6px; } .demo-app .grafico-carteira { height: 220px; } .chart-legend { padding: 0 8px 8px; } .goal-values { align-items: flex-start; flex-direction: column; gap: 3px; } .mobile-table-hint { display: block; } }
+@media (prefers-reduced-motion: reduce) { .demo-app *, .demo-app *::before, .demo-app *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
