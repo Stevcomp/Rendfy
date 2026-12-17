@@ -322,7 +322,7 @@ $dyCarteira = $totalGeralInvestido > 0
 
                                 <div class="rendimento-item-box">
                                     <span class="rendimento-label">Rendimento Recebido</span>
-                                    <span class="valor-destaque <?php echo retornoInadequado($indicadores['rendimentoTotal']) ? 'valor-vermelho' : 'valor-verde'; ?>">R$
+                                    <span class="valor-destaque valor-verde">R$
                                         <?php echo number_format($indicadores['rendimentoTotal'], 2, ',', '.'); ?></span>
                                     <small class="valor-sub">R$
                                         <?php echo number_format($indicadores['rendimentoPorCota'], 2, ',', '.'); ?>/cota</small>
@@ -358,7 +358,7 @@ $dyCarteira = $totalGeralInvestido > 0
                     <span class="alerta-verde">Todos os ativos com rendimento adequado!</span>
                 <?php else: ?>
                     <i class="fas fa-exclamation-triangle icone-vermelho"></i>
-                    <span class="alerta-vermelho">Alerta: <?php echo $ativosInadequados; ?> ativo(s) com rendimento menor ou igual a 1%.</span>
+                    <span class="alerta-vermelho">Alerta: <?php echo $ativosInadequados; ?> ativo(s) com Dividend Yield abaixo de 1%.</span>
                 <?php endif; ?>
             </span>
             <div class="status-financeiro">

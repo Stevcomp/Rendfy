@@ -25,6 +25,6 @@ function calcularIndicadoresAtivo(array $ativo): array
 
 function retornoInadequado(float $rendimentoPercentual): bool
 {
-    return $rendimentoPercentual <= 1;
+    return $rendimentoPercentual < 1;
 }
 
